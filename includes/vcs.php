@@ -19,9 +19,9 @@ function localneta_app_version(bool $reload = false): array {
 
     $defaults = [
         'name' => 'LocalNeta',
-        'version' => '1.2.6',
-        'codename' => 'Tiranga Civic & Chhath Studio',
-        'released_at' => '2026-11-12',
+        'version' => '1.2.8',
+        'codename' => 'Tiranga Civic & 25 Leader Types & Party Wings',
+        'released_at' => '2026-11-26',
         'repository' => defined('LOCALNETA_GITHUB_REPO')
             ? (string)LOCALNETA_GITHUB_REPO
             : 'https://github.com/kgauravindia/localneta.git',

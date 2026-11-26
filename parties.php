@@ -157,6 +157,12 @@ require_once __DIR__ . '/includes/header.php';
             <p>Browse National Parties (26-03-2024), State Parties (23-03-2024) with reserved election symbols, and Registered Unrecognized Political Parties (RUPPs) from ECI Notifications 27-03-2024 &amp; S.O. 57(E) dated 10-10-2025 in English &amp; Hindi.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <a href="#eci-party-registration" class="btn-primary-tiranga" style="padding:8px 16px; font-size:0.85rem; background:var(--saffron-main); border-color:var(--saffron-main); color:#FFFFFF;">
+                <i class="fas fa-file-signature"></i> ECI Registration (Sec 29A)
+            </a>
+            <a href="https://www.eci.gov.in/political-party-registration" target="_blank" rel="noopener noreferrer" class="btn-profile-view" style="padding:8px 16px; font-size:0.85rem; border:1px solid var(--border-color); background:#FFFFFF; color:var(--navy-main);">
+                <i class="fas fa-external-link-alt"></i> ECI Registration Portal
+            </a>
             <a href="<?= get_site_url('source#source-eci') ?>" class="btn-green-tiranga" style="padding:8px 16px; font-size:0.85rem;">
                 <i class="fas fa-database"></i> ECI Data Sources
             </a>
@@ -494,6 +500,212 @@ require_once __DIR__ . '/includes/header.php';
                 <?php endif; ?>
             </div>
         <?php endif; ?>
+    </section>
+
+    <!-- ECI Political Party Registration Guide & Statutory Framework (Section 29A, RPA 1951) -->
+    <section id="eci-party-registration" style="background:#FFFFFF; border-radius:var(--radius-lg); border:1px solid var(--border-color); border-top:4px solid var(--saffron-main); padding:24px; margin-bottom:30px; box-shadow:var(--shadow-sm);">
+        <div class="section-header" style="flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <div>
+                <h2 class="section-title" style="font-size:1.35rem; color:var(--navy-main);">
+                    <i class="fas fa-file-contract" style="color:var(--saffron-main);"></i> ECI Political Party Registration &amp; Statutory Guidelines
+                </h2>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:3px;">
+                    Statutory registration procedure under <strong>Section 29A of the Representation of the People Act, 1951</strong>, Election Symbols Order 1968, and the ECI Political Party Registration Tracking Management System (PPMS).
+                </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <a href="https://www.eci.gov.in/political-party-registration" target="_blank" rel="noopener noreferrer" class="btn-primary-tiranga" style="padding:7px 14px; font-size:0.82rem; background:var(--saffron-main); border-color:var(--saffron-main); color:#FFFFFF;">
+                    <i class="fas fa-external-link-alt"></i> Official ECI Registration Portal
+                </a>
+                <a href="https://ppms.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-profile-view" style="padding:7px 14px; font-size:0.82rem; border:1px solid var(--border-color); background:#FFFFFF; color:var(--navy-main);">
+                    <i class="fas fa-satellite-dish"></i> PPMS Tracking System
+                </a>
+            </div>
+        </div>
+
+        <!-- Statutory Highlights Strip -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:20px;">
+            <div style="background:var(--white-surface); border:1px solid var(--border-color); border-left:4px solid var(--navy-accent); border-radius:var(--radius-md); padding:14px;">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:var(--navy-accent); letter-spacing:0.04em;">Statutory Mandate</div>
+                <div style="font-size:1.05rem; font-weight:800; color:var(--navy-main); margin-top:3px;">Section 29A, RPA 1951</div>
+                <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">Governs registration of associations and citizen bodies seeking recognition as political parties in India.</div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-color); border-left:4px solid #D97706; border-radius:var(--radius-md); padding:14px;">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:#D97706; letter-spacing:0.04em;">Mandatory Timeline</div>
+                <div style="font-size:1.05rem; font-weight:800; color:#92400E; margin-top:3px;">Within 30 Days of Formation</div>
+                <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">Application must be delivered to ECI within 30 days of the party's formal creation resolution (Section 29A(2)(b)).</div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-color); border-left:4px solid var(--green-main); border-radius:var(--radius-md); padding:14px;">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:var(--green-main); letter-spacing:0.04em;">Processing Fee</div>
+                <div style="font-size:1.05rem; font-weight:800; color:var(--green-dark); margin-top:3px;">₹10,000 Non-Refundable</div>
+                <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">Payable via Demand Draft drawn in favor of Under Secretary, Election Commission of India, New Delhi or online Bharatkosh.</div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-color); border-left:4px solid #7C3AED; border-radius:var(--radius-md); padding:14px;">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:#7C3AED; letter-spacing:0.04em;">Founding Membership</div>
+                <div style="font-size:1.05rem; font-weight:800; color:#5B21B6; margin-top:3px;">100 Registered Electors</div>
+                <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">Sworn individual voter affidavits with certified voter list extracts confirming no membership in any other party.</div>
+            </div>
+        </div>
+
+        <!-- Mandatory Constitutional Clause Box -->
+        <div style="background:#FFFBEB; border:1px solid #FDE68A; border-left:4px solid #F59E0B; border-radius:var(--radius-md); padding:16px 18px; margin-bottom:20px;">
+            <div style="font-size:0.82rem; font-weight:800; color:#92400E; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px;">
+                <i class="fas fa-shield-halved" style="color:#D97706;"></i> Mandatory Clause under Section 29A(5) of the Representation of the People Act, 1951
+            </div>
+            <div style="font-size:0.88rem; font-style:italic; color:#78350F; line-height:1.55; background:#FFFFFF; border:1px dashed #FCD34D; border-radius:var(--radius-sm); padding:10px 14px;">
+                &ldquo;The memorandum or rules and regulations of the party must contain a specific provision that the party shall bear true faith and allegiance to the Constitution of India as by law established, and to the principles of socialism, secularism and democracy and would uphold the sovereignty, unity and integrity of India.&rdquo;
+            </div>
+            <div style="font-size:0.78rem; color:#92400E; margin-top:6px;">
+                <strong>Statutory Note:</strong> This exact clause must be incorporated verbatim in the party's registered Constitution. Applications lacking this verbatim declaration are summarily rejected by the Commission.
+            </div>
+        </div>
+
+        <!-- Step-by-Step Registration Procedure (6 Steps) -->
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-main); margin-bottom:12px;">
+            <i class="fas fa-list-check" style="color:var(--green-main);"></i> Official 6-Step Registration Workflow
+        </h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-bottom:24px;">
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:14px; position:relative;">
+                <div style="font-size:0.76rem; font-weight:800; color:var(--saffron-main);">STEP 1</div>
+                <h4 style="font-size:0.95rem; font-weight:700; color:var(--navy-main); margin:4px 0 6px;">Party Formation &amp; Constitution</h4>
+                <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45; margin:0;">
+                    Adoption of party name, organizational structure, membership rules, and registered constitution containing the mandatory Section 29A(5) allegiance clause.
+                </p>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:14px; position:relative;">
+                <div style="font-size:0.76rem; font-weight:800; color:var(--saffron-main);">STEP 2</div>
+                <h4 style="font-size:0.95rem; font-weight:700; color:var(--navy-main); margin:4px 0 6px;">100 Elector Affidavits &amp; Fee</h4>
+                <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45; margin:0;">
+                    Obtain sworn affidavits &amp; electoral roll extracts from at least 100 registered voters, along with ₹10,000 non-refundable processing fee Demand Draft / Bharatkosh receipt.
+                </p>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:14px; position:relative;">
+                <div style="font-size:0.76rem; font-weight:800; color:var(--saffron-main);">STEP 3</div>
+                <h4 style="font-size:0.95rem; font-weight:700; color:var(--navy-main); margin:4px 0 6px;">30-Day Strict Filing Window</h4>
+                <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45; margin:0;">
+                    Submit formal application to the Secretary, Election Commission of India, Nirvachan Sadan, New Delhi within 30 calendar days of formation. Applications can also be submitted/tracked via the PPMS online portal.
+                </p>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:14px; position:relative;">
+                <div style="font-size:0.76rem; font-weight:800; color:var(--green-main);">STEP 4</div>
+                <h4 style="font-size:0.95rem; font-weight:700; color:var(--navy-main); margin:4px 0 6px;">ECI Scrutiny &amp; Verification</h4>
+                <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45; margin:0;">
+                    Commission scrutinizes completeness of application, bank details, PAN, affidavits, and ensures proposed party name does not conflict with existing recognized or registered parties.
+                </p>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:14px; position:relative;">
+                <div style="font-size:0.76rem; font-weight:800; color:var(--green-main);">STEP 5</div>
+                <h4 style="font-size:0.95rem; font-weight:700; color:var(--navy-main); margin:4px 0 6px;">Public Notice &amp; 30-Day Objections</h4>
+                <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45; margin:0;">
+                    Applicant party must publish public notices in 2 national daily newspapers and 2 local daily newspapers in the State/UT of party HQ. General public has 30 days to lodge objections with ECI.
+                </p>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:14px; position:relative;">
+                <div style="font-size:0.76rem; font-weight:800; color:var(--green-main);">STEP 6</div>
+                <h4 style="font-size:0.95rem; font-weight:700; color:var(--navy-main); margin:4px 0 6px;">Registration Order &amp; RUPP Status</h4>
+                <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45; margin:0;">
+                    On satisfactory disposal of objections, ECI issues a formal registration order under Section 29A. The party is gazetted as a Registered Unrecognized Political Party (RUPP).
+                </p>
+            </div>
+        </div>
+
+        <!-- Party Classification: National, State & RUPP (Symbols Order 1968) -->
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-main); margin-bottom:12px;">
+            <i class="fas fa-layer-group" style="color:var(--navy-accent);"></i> ECI Political Party Recognition Criteria (Election Symbols Order, 1968)
+        </h3>
+        <div style="overflow-x:auto; margin-bottom:22px;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.84rem; text-align:left;">
+                <thead>
+                    <tr style="border-bottom:2px solid var(--border-color); background:var(--white-surface); color:var(--navy-main);">
+                        <th style="padding:10px;">Classification Tier</th>
+                        <th style="padding:10px;">Governing Provision</th>
+                        <th style="padding:10px;">Key Eligibility Thresholds</th>
+                        <th style="padding:10px;">Symbol Entitlement &amp; Privileges</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">
+                            <span class="cat-pill bg-indigo">National Party</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); font-weight:600;">Para 6B, Symbols Order 1968</td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.45;">
+                            Recognized as State Party in &ge; 4 States; <strong>OR</strong> wins &ge; 2% LS seats (11 seats) from &ge; 3 States; <strong>OR</strong> polls &ge; 6% votes in 4+ States in LS/Assembly election plus wins &ge; 4 LS seats.
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.45;">
+                            Exclusive reserved symbol nationwide; free broadcast time on AIR/Doordarshan; 40 star campaigners; subsidized electoral roll copies.
+                        </td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">
+                            <span class="cat-pill bg-emerald">State Party</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); font-weight:600;">Para 6A, Symbols Order 1968</td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.45;">
+                            Polls &ge; 6% valid votes and wins &ge; 2 Assembly seats; <strong>OR</strong> 6% votes + 1 LS seat in that State; <strong>OR</strong> wins &ge; 3% total Assembly seats (or 3 seats); <strong>OR</strong> wins 1 LS seat per 25 seats; <strong>OR</strong> polls &ge; 8% total valid votes in the State.
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.45;">
+                            Exclusive reserved symbol within that State; broadcast time on state AIR/Doordarshan; 40 star campaigners during elections.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">
+                            <span class="cat-pill bg-blue">Registered Unrecognized (RUPP)</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); font-weight:600;">Section 29A, RPA 1951</td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.45;">
+                            Newly registered parties or registered parties that have not yet fulfilled the vote share or seat thresholds under Para 6A/6B.
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.45;">
+                            Candidates choose from free symbols list; eligible to apply for common symbol allotment across constituencies under Para 10B on contesting requisite seats; 20 star campaigners.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Post-Registration Ongoing Compliance Matrix -->
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-main); margin-bottom:12px;">
+            <i class="fas fa-clipboard-check" style="color:var(--green-main);"></i> Post-Registration Statutory Compliances for All Political Parties
+        </h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid var(--green-main); border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.84rem; font-weight:800; color:var(--navy-main);"><i class="fas fa-file-invoice-dollar" style="color:var(--green-main);"></i> Contribution Reports (Form 24A)</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    Under <strong>Section 29C, RPA 1951</strong>, submit annual report of donations exceeding ₹20,000 to ECI before filing income tax return to avail 100% tax exemption under Section 13A of Income Tax Act.
+                </div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid var(--navy-accent); border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.84rem; font-weight:800; color:var(--navy-main);"><i class="fas fa-calculator" style="color:var(--navy-accent);"></i> Annual Audited Accounts</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    Parties must submit annual accounts audited and certified by an independent Chartered Accountant to ECI by October 31 each year.
+                </div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid var(--saffron-main); border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.84rem; font-weight:800; color:var(--navy-main);"><i class="fas fa-users-gear" style="color:var(--saffron-main);"></i> Internal Organizational Elections</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    Democratic periodic internal elections for party leadership and office bearers must be conducted as prescribed in the party's registered constitution and reported to ECI.
+                </div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid #DC2626; border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.84rem; font-weight:800; color:var(--navy-main);"><i class="fas fa-receipt" style="color:#DC2626;"></i> Election Expenditure Statements</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    Parties contesting general elections must file comprehensive statements of election expenditure within 75 days (Assembly) or 90 days (Lok Sabha) of poll completion.
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.8rem; color:var(--text-muted);">
+            <div>
+                <i class="fas fa-landmark" style="color:var(--navy-accent); margin-right:4px;"></i>
+                Election Commission of India, Nirvachan Sadan, Ashoka Road, New Delhi - 110001
+            </div>
+            <div>
+                <a href="https://www.eci.gov.in/political-party-registration" target="_blank" rel="noopener noreferrer" style="color:var(--saffron-main); font-weight:700; text-decoration:none;">
+                    Official Guidelines &amp; Forms at eci.gov.in <i class="fas fa-external-link-alt" style="font-size:0.7rem;"></i>
+                </a>
+            </div>
+        </div>
     </section>
 
 </main>

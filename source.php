@@ -95,9 +95,10 @@ $sourcesList = [
         'icon' => 'fas fa-flag',
         'records_label' => number_format($stats['parties']) . ' Political Parties (' . number_format($stats['parties_active']) . ' Active • ECI 2024–2025 Notifications)',
         'scope' => 'Pan-India National, State Recognized & Unrecognized Parties (RUPPs)',
-        'coverage' => 'Official ECI Notifications for National Parties (NP 23-03-2024), State Recognized Parties (SP 23-03-2024), RUPPs (27-03-2024 & S.O. 57(E) dated 10-10-2025), bilingual English/Hindi names & HQ addresses, reserved election symbol graphics, and National Voter Helpline 1950.',
+        'coverage' => 'Official ECI Notifications for National Parties (NP 23-03-2024), State Recognized Parties (SP 23-03-2024), RUPPs (27-03-2024 & S.O. 57(E) dated 10-10-2025), Section 29A Representation of the People Act 1951 registration guidelines & PPMS portal (eci.gov.in/political-party-registration), bilingual English/Hindi names & HQ addresses, reserved election symbol graphics, and National Voter Helpline 1950.',
         'local_links' => [
             ['label' => 'Political Parties Directory', 'url' => get_site_url('parties')],
+            ['label' => 'Party Registration Guide (Sec 29A)', 'url' => get_site_url('parties#eci-party-registration')],
             ['label' => 'Election & Voter Hub', 'url' => get_site_url('elections')],
         ],
     ],
@@ -321,8 +322,11 @@ require_once __DIR__ . '/includes/header.php';
                     </tr>
                     <tr style="border-bottom:1px solid var(--border-light);">
                         <td style="padding:10px; font-weight:700; color:var(--navy-main);">Political Party Names (EN/HI), Status &amp; Reserved Symbols</td>
-                        <td style="padding:10px; color:var(--text-secondary);">Election Commission of India Notifications (2024–2025) &amp; Symbol Compendiums</td>
-                        <td style="padding:10px;"><a href="https://eci.gov.in/" target="_blank" rel="noopener" style="color:var(--green-main); font-weight:700;">eci.gov.in <i class="fas fa-external-link-alt" style="font-size:0.66rem;"></i></a></td>
+                        <td style="padding:10px; color:var(--text-secondary);">Election Commission of India Notifications (2024–2025), Section 29A RPA 1951 Registration Guidelines &amp; Symbol Compendiums</td>
+                        <td style="padding:10px;">
+                            <a href="https://eci.gov.in/" target="_blank" rel="noopener" style="color:var(--green-main); font-weight:700;">eci.gov.in <i class="fas fa-external-link-alt" style="font-size:0.66rem;"></i></a> •
+                            <a href="https://www.eci.gov.in/political-party-registration" target="_blank" rel="noopener" style="color:var(--saffron-main); font-weight:700;">Party Registration <i class="fas fa-external-link-alt" style="font-size:0.66rem;"></i></a>
+                        </td>
                     </tr>
                     <tr style="border-bottom:1px solid var(--border-light);">
                         <td style="padding:10px; font-weight:700; color:var(--navy-main);">Gram Panchayat Mukhiyas &amp; Rural Local Body Heads</td>

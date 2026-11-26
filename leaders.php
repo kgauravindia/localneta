@@ -399,12 +399,27 @@ require_once __DIR__ . '/includes/header.php';
 
     <!-- Page Header -->
     <div style="margin-bottom:20px;">
-        <h1 style="font-size:1.6rem; font-weight:800; color:var(--navy-main);">
-            <i class="fas fa-user-tie" style="color:var(--saffron-main);"></i> Know Your Elected Representatives &amp; Political Offices
-        </h1>
-        <p style="color:var(--text-secondary); font-size:0.92rem;">
-            Verified civic directory covering all <strong>25 Leader &amp; Establishment Types</strong> across Gram Panchayats, Blocks, Urban Wards, Jila Parishads, State Legislatures, Parliament (LS &amp; RS), and ECI Political Party Offices powered by India LGD mapping.
-        </p>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+            <div>
+                <h1 style="font-size:1.6rem; font-weight:800; color:var(--navy-main); margin:0;">
+                    <i class="fas fa-user-tie" style="color:var(--saffron-main);"></i> Know Your Elected Representatives &amp; Political Offices
+                </h1>
+                <p style="color:var(--text-secondary); font-size:0.92rem; margin-top:6px;">
+                    Verified civic directory covering all <strong>25 Leader &amp; Establishment Types</strong> across Gram Panchayats, Blocks, Urban Wards, Jila Parishads, State Legislatures, Parliament (LS &amp; RS), and ECI Political Party Offices powered by India LGD mapping.
+                </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <a href="#leader-types-guide" class="btn-primary-tiranga" style="padding:8px 14px; font-size:0.84rem; background:var(--saffron-main); border-color:var(--saffron-main); color:#FFFFFF;">
+                    <i class="fas fa-book-open"></i> 25 Leader Roles &amp; Functions
+                </a>
+                <a href="#party-leaders-guide" class="btn-green-tiranga" style="padding:8px 14px; font-size:0.84rem;">
+                    <i class="fas fa-sitemap"></i> Party Leadership &amp; Wings (BJP / Congress)
+                </a>
+                <a href="<?= get_site_url('parties') ?>" class="btn-profile-view" style="flex:unset; padding:8px 14px; font-size:0.84rem;">
+                    <i class="fas fa-flag"></i> Parties Directory
+                </a>
+            </div>
+        </div>
     </div>
 
     <!-- Representative Lookup Tool (State -> District -> Block + Type of Leader) -->
@@ -1161,6 +1176,671 @@ require_once __DIR__ . '/includes/header.php';
             <?php endif; ?>
         </section>
     <?php endif; ?>
+
+    <!-- Section: 25 Canonical Representative Taxonomy Types — Roles, Works & Statutory Functions -->
+    <section id="leader-types-guide" style="background:#FFFFFF; border-radius:var(--radius-lg); border:1px solid var(--border-color); border-top:4px solid var(--saffron-main); padding:24px; margin-bottom:28px; box-shadow:var(--shadow-sm);">
+        <div class="section-header" style="flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+                <h2 class="section-title" style="font-size:1.35rem; color:var(--navy-main);">
+                    <i class="fas fa-book-open" style="color:var(--saffron-main);"></i> 25 Representative Taxonomy Types — Roles, Works &amp; Statutory Functions
+                </h2>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:3px;">
+                    Comprehensive constitutional and statutory definition of all 25 representative types in India across Union Parliament, State Legislature, Panchayati Raj 3-Tier System, Gram Kachehri, and Urban Local Bodies.
+                </p>
+            </div>
+            <a href="#party-leaders-guide" class="btn-green-tiranga" style="padding:7px 14px; font-size:0.82rem;">
+                <i class="fas fa-arrow-down"></i> Political Party Leadership &amp; Wings
+            </a>
+        </div>
+
+        <?php
+        $taxonomyClusters = [
+            [
+                'cluster_title' => 'Parliament of India & Union Government',
+                'cluster_title_hi' => 'भारतीय संसद एवं संघीय सरकार',
+                'cluster_badge' => 'Union Tier',
+                'cluster_color' => 'var(--saffron-main)',
+                'types' => [
+                    [
+                        'slug' => 'minister-central',
+                        'name' => 'Minister (Central)',
+                        'name_hi' => 'केन्द्रीय मंत्री (संघीय मंत्रिमंडल)',
+                        'icon' => 'fa-crown',
+                        'tier' => 'Parliament & Union Executive',
+                        'authority' => 'Articles 74 & 75, Constitution of India',
+                        'work' => 'Formulating national policies, administering union ministries (Railways, Defense, Finance, Education, Health, Rural Development), steering central infrastructure schemes across all States & UTs.',
+                        'functions' => 'Executive head of Union Ministry, piloting government legislation in Lok Sabha & Rajya Sabha, answering parliamentary questions, collective cabinet decision-making, inter-state governance coordination.',
+                    ],
+                    [
+                        'slug' => 'mp-lok-sabha',
+                        'name' => 'MP (Lok Sabha)',
+                        'name_hi' => 'सांसद (लोकसभा - प्रत्यक्ष निर्वाचित)',
+                        'icon' => 'fa-landmark',
+                        'tier' => 'Union Legislature (House of the People)',
+                        'authority' => 'Article 81, Constitution of India',
+                        'work' => 'Enacting union legislation, approving national budget, addressing constituent grievances, allocating MPLADS funds (₹5 Crore/year), chairing District Development Coordination & Monitoring Committee (DISHA).',
+                        'functions' => 'Voting on national bills, Question Hour & Zero Hour scrutiny, monitoring central schemes (PMGSY, Jal Jeevan Mission, MGNREGA), participating in Parliamentary Standing Committees.',
+                    ],
+                    [
+                        'slug' => 'mp-rajya-sabha',
+                        'name' => 'MP (Rajya Sabha)',
+                        'name_hi' => 'सांसद (राज्यसभा - राज्यों की परिषद)',
+                        'icon' => 'fa-landmark',
+                        'tier' => 'Union Legislature (Council of States)',
+                        'authority' => 'Article 80, Constitution of India',
+                        'work' => 'Scrutinizing legislation from state and federal perspectives, reviewing constitutional amendments, allocating MPLADS funds across any district in home state.',
+                        'functions' => 'Permanent house legislative duties, voting on constitutional amendment and non-financial bills, standing committee inquiries, presidential/vice-presidential elections voting.',
+                    ],
+                ],
+            ],
+            [
+                'cluster_title' => 'State Legislature & State Executive',
+                'cluster_title_hi' => 'राज्य विधायिका एवं राज्य कार्यपालिका',
+                'cluster_badge' => 'State Tier',
+                'cluster_color' => 'var(--navy-accent)',
+                'types' => [
+                    [
+                        'slug' => 'minister-state',
+                        'name' => 'Minister (State)',
+                        'name_hi' => 'राज्य सरकार के मंत्री (राज्य मंत्रिमंडल)',
+                        'icon' => 'fa-award',
+                        'tier' => 'State Executive (Council of Ministers)',
+                        'authority' => 'Articles 163 & 164, Constitution of India',
+                        'work' => 'Formulating state policies, departmental administration (Home, Revenue, Agriculture, Health, Road Construction, Panchayati Raj), rolling out state-sponsored welfare programs.',
+                        'functions' => 'Answering questions in Vidhan Sabha & Vidhan Parishad, departmental approvals, Cabinet decision-making, issuing state Government Orders (GOs).',
+                    ],
+                    [
+                        'slug' => 'mla',
+                        'name' => 'MLA',
+                        'name_hi' => 'विधायक (विधानसभा सदस्य)',
+                        'icon' => 'fa-building-columns',
+                        'tier' => 'State Legislative Assembly (Vidhan Sabha)',
+                        'authority' => 'Articles 168 & 170, Constitution of India',
+                        'work' => 'Enacting state laws, approving state annual budget, raising constituency public issues (zero hour/calling attention), allocating MLALADS development funds (₹3 to ₹4 Crore/year).',
+                        'functions' => 'Voting on state legislation, legislative committee inquiries (PAC, Estimates, Petitions), citizen grievance redressal, administrative oversight.',
+                    ],
+                    [
+                        'slug' => 'mlc',
+                        'name' => 'MLC',
+                        'name_hi' => 'विधान पार्षद (विधान परिषद सदस्य)',
+                        'icon' => 'fa-scroll',
+                        'tier' => 'State Legislative Council (Vidhan Parishad)',
+                        'authority' => 'Article 171, Constitution of India (in 6 States: UP, BR, AP, MH, KA, TG)',
+                        'work' => 'Reviewing and refining state legislation passed by Assembly, representing functional electorates (Teachers, Graduates, Local Authorities), allocating MLALADS development funds.',
+                        'functions' => 'Legislative review, delaying and suggesting amendments to non-money bills, council committee oversight on executive policies.',
+                    ],
+                ],
+            ],
+            [
+                'cluster_title' => 'Panchayati Raj 3-Tier Rural Local Governance',
+                'cluster_title_hi' => 'त्रिस्तरीय पंचायती राज व्यवस्था (73वां संविधान संशोधन)',
+                'cluster_badge' => 'Rural Governance Tier',
+                'cluster_color' => 'var(--green-main)',
+                'types' => [
+                    [
+                        'slug' => 'jila-parishad-adhyaksh',
+                        'name' => 'Jila Parishad Adhyaksh',
+                        'name_hi' => 'जिला परिषद अध्यक्ष (जिला पंचायत प्रधान)',
+                        'icon' => 'fa-landmark-flag',
+                        'tier' => 'District Tier (Panchayati Raj 3rd Tier)',
+                        'authority' => 'Article 243C & State Panchayati Raj Acts',
+                        'work' => 'Apex district rural development planning, inter-block road and bridge connectivity, supervising secondary schools and rural hospitals, presiding over Zila Parishad General Body.',
+                        'functions' => 'Executive head of Zila Parishad, sanctioning multi-crore infrastructure projects (15th Finance Commission & SFC grants), coordinating with District Magistrate (DM) and DDC.',
+                    ],
+                    [
+                        'slug' => 'jila-parishad-upadhyaksh',
+                        'name' => 'Jila Parishad Upadhyaksh',
+                        'name_hi' => 'जिला परिषद उपाध्यक्ष',
+                        'icon' => 'fa-user-shield',
+                        'tier' => 'District Tier (Zila Parishad)',
+                        'authority' => 'State Panchayati Raj Acts',
+                        'work' => 'Assisting Chairperson, presiding over district parishad sessions in absence of Adhyaksh, supervising standing committees on social justice and agriculture.',
+                        'functions' => 'Officiating as Chairperson during vacancies/leave, inspecting district rural schemes across blocks, heading designated standing committees.',
+                    ],
+                    [
+                        'slug' => 'jila-parishad-member',
+                        'name' => 'Jila Parishad Member',
+                        'name_hi' => 'जिला परिषद सदस्य (जिला पार्षद)',
+                        'icon' => 'fa-people-group',
+                        'tier' => 'District Tier (Territorial Ward ~50,000 population)',
+                        'authority' => 'Article 243C, Constitution of India',
+                        'work' => 'Proposing ward rural development works, inspecting ongoing civil works, approving annual district parishad budget, raising rural healthcare and water supply issues.',
+                        'functions' => 'Electing Adhyaksh & Upadhyaksh, voting on resolutions in Zila Parishad general body, membership in standing committees, ward fund recommendation.',
+                    ],
+                    [
+                        'slug' => 'pramukh',
+                        'name' => 'Pramukh',
+                        'name_hi' => 'प्रखंड प्रमुख (पंचायत समिति प्रधान)',
+                        'icon' => 'fa-sitemap',
+                        'tier' => 'Intermediate Block Tier (Panchayati Raj 2nd Tier)',
+                        'authority' => 'Article 243C & State Panchayati Raj Acts',
+                        'work' => 'Coordinating inter-panchayat schemes, block-level healthcare and irrigation works, supervising MGNREGA and PMAY-G schemes at block level.',
+                        'functions' => 'Presiding over Panchayat Samiti meetings, liaison with Block Development Officer (BDO), approving block annual plan, allocating Samiti scheme grants.',
+                    ],
+                    [
+                        'slug' => 'up-pramukh',
+                        'name' => 'Up Pramukh',
+                        'name_hi' => 'उप प्रमुख (पंचायत समिति उप प्रधान)',
+                        'icon' => 'fa-user-plus',
+                        'tier' => 'Intermediate Block Tier',
+                        'authority' => 'State Panchayati Raj Acts',
+                        'work' => 'Assisting Pramukh in block development governance, supervising social audit and education committees.',
+                        'functions' => 'Officiating as Pramukh during absence, reviewing block development works, member of Standing Committees.',
+                    ],
+                    [
+                        'slug' => 'panchayat-samiti-member',
+                        'name' => 'Panchayat Samiti Member',
+                        'name_hi' => 'पंचायत समिति सदस्य (BDC Member)',
+                        'icon' => 'fa-users-gear',
+                        'tier' => 'Intermediate Block Tier (Territorial Ward ~5,000 population)',
+                        'authority' => 'Article 243C, Constitution of India',
+                        'work' => 'Representing constituency interests at the block level, proposing rural road, drainage, and irrigation works, voting on block budgetary distributions.',
+                        'functions' => 'Electing Pramukh and Up-Pramukh, voting on resolutions in Panchayat Samiti general meetings, inspecting block public works.',
+                    ],
+                    [
+                        'slug' => 'mukhiya',
+                        'name' => 'Mukhiya',
+                        'name_hi' => 'ग्राम पंचायत मुखिया (प्रधान / सरपंच)',
+                        'icon' => 'fa-user-check',
+                        'tier' => 'Grassroots Village Tier (Panchayati Raj 1st Tier)',
+                        'authority' => 'Article 243G, Constitution of India',
+                        'work' => 'Comprehensive village development (rural roads, drainage, drinking water pipelines, street lighting, sanitation), implementing PMAY housing, pensions, and MGNREGA.',
+                        'functions' => 'Executive head of Gram Panchayat, convening Gram Sabha and Gram Panchayat meetings, co-signing public expenditure with Panchayat Secretary, managing 15th FC and SFC public funds.',
+                    ],
+                    [
+                        'slug' => 'up-mukhiya',
+                        'name' => 'Up Mukhiya',
+                        'name_hi' => 'उप मुखिया (ग्राम पंचायत उप प्रधान)',
+                        'icon' => 'fa-user-plus',
+                        'tier' => 'Grassroots Village Tier',
+                        'authority' => 'State Panchayati Raj Acts',
+                        'work' => 'Assisting Mukhiya, presiding over meetings in Mukhiya\'s absence, supervising village committee works.',
+                        'functions' => 'Elected by and from amongst Ward Members, officiating as Mukhiya during absence or vacancy, inspecting village schemes.',
+                    ],
+                    [
+                        'slug' => 'ward-member',
+                        'name' => 'Ward Member',
+                        'name_hi' => 'वार्ड सदस्य (ग्राम पंचायत वार्ड प्रतिनिधि)',
+                        'icon' => 'fa-house-user',
+                        'tier' => 'Grassroots Village Tier (Ward level ~500 population)',
+                        'authority' => 'Article 243C & Ward Implementation & Management Rules',
+                        'work' => 'Chairing Ward Implementation & Management Committee (WIMC), supervising drinking water pipelines, lane/drain paving (गली-नाली पक्कीकरण), identifying PMAY and ration card beneficiaries.',
+                        'functions' => 'Voting member in Gram Panchayat meetings, signing off on ward completion certificates, convening Ward Sabha meetings.',
+                    ],
+                ],
+            ],
+            [
+                'cluster_title' => 'Gram Kachehri — Grassroots Village Judiciary',
+                'cluster_title_hi' => 'ग्राम कचहरी — ग्रामीण न्यायिक संस्था',
+                'cluster_badge' => 'Judicial Tier',
+                'cluster_color' => '#7C3AED',
+                'types' => [
+                    [
+                        'slug' => 'sarpanch',
+                        'name' => 'Sarpanch',
+                        'name_hi' => 'सरपंच (ग्राम कचहरी मुख्य न्यायिक अधिकारी)',
+                        'icon' => 'fa-gavel',
+                        'tier' => 'Village Judicial Institution (Gram Kachehri)',
+                        'authority' => 'State Panchayati Raj Acts (Section 90–120)',
+                        'work' => 'Amicable dispute resolution, mediation in civil property disputes, petty criminal offences, boundary and livestock disputes without expensive court litigation.',
+                        'functions' => 'Presiding judicial officer of Gram Kachehri, issuing summons, conducting conciliatory hearings with Panches, exercising summary civil and criminal dispute jurisdiction.',
+                    ],
+                    [
+                        'slug' => 'up-sarpanch',
+                        'name' => 'Up Sarpanch',
+                        'name_hi' => 'उप सरपंच (ग्राम कचहरी उप न्यायाधीश)',
+                        'icon' => 'fa-scale-unbalanced',
+                        'tier' => 'Village Judicial Institution',
+                        'authority' => 'State Panchayati Raj Acts',
+                        'work' => 'Assisting Sarpanch in arbitration, record-keeping, case hearings, and mediation.',
+                        'functions' => 'Elected by Panches, presiding over Gram Kachehri bench in the absence of Sarpanch.',
+                    ],
+                    [
+                        'slug' => 'panch',
+                        'name' => 'Panch',
+                        'name_hi' => 'पंच (ग्राम कचहरी वार्ड पंच / मध्यस्थ)',
+                        'icon' => 'fa-scale-balanced',
+                        'tier' => 'Village Judicial Institution (Ward level)',
+                        'authority' => 'State Panchayati Raj Acts',
+                        'work' => 'Hearing local disputes, providing neutral testimony, facilitating peaceful community settlements.',
+                        'functions' => 'Sitting on 5-member Kachehri benches, voting on arbitration awards, signing judicial compromise decrees.',
+                    ],
+                ],
+            ],
+            [
+                'cluster_title' => 'Urban Local Bodies, Civic Leaders & Establishments',
+                'cluster_title_hi' => 'शहरी स्थानीय निकाय, पूर्व प्रतिनिधि एवं दल कार्यालय (74वां संशोधन)',
+                'cluster_badge' => 'Urban & Civic Tier',
+                'cluster_color' => '#D97706',
+                'types' => [
+                    [
+                        'slug' => 'chairman',
+                        'name' => 'Chairman',
+                        'name_hi' => 'मुख्य पार्षद / नगर निकाय अध्यक्ष (Mayor / Chairperson)',
+                        'icon' => 'fa-user-tie',
+                        'tier' => 'Urban Local Body (Nagar Parishad / Nagar Panchayat)',
+                        'authority' => '74th Constitutional Amendment & State Municipal Acts',
+                        'work' => 'Urban civic amenities, city road and drainage planning, street lighting, drinking water supply, building permissions, property tax administration.',
+                        'functions' => 'Political head of municipal body, presiding over Board meetings, sanctioning municipal contracts, working alongside Executive Officer (EO) / Municipal Commissioner.',
+                    ],
+                    [
+                        'slug' => 'vice-chairman',
+                        'name' => 'Vice Chairman',
+                        'name_hi' => 'उप मुख्य पार्षद / नगर निकाय उपाध्यक्ष',
+                        'icon' => 'fa-user-tie',
+                        'tier' => 'Urban Local Body',
+                        'authority' => 'State Municipal Acts',
+                        'work' => 'Assisting Chairman in civic municipal governance, chairing ward grievance committees, overseeing sanitation and town vending zones.',
+                        'functions' => 'Acting as Chairperson during vacancies, coordinating ward councillor representations, municipal standing committee leadership.',
+                    ],
+                    [
+                        'slug' => 'nagar-nigam-ward',
+                        'name' => 'Nagar Nigam Ward',
+                        'name_hi' => 'नगर निगम वार्ड पार्षद (Municipal Corporation Councillor)',
+                        'icon' => 'fa-city',
+                        'tier' => 'Major Metropolitan / City Tier (Nagar Nigam)',
+                        'authority' => '74th Constitutional Amendment & Municipal Corporation Acts',
+                        'work' => 'City ward sanitation, municipal waste management, stormwater drains, parks, streetlights, building plan compliance.',
+                        'functions' => 'Voting member of Corporation Council, debating municipal budgets, electing Mayor / Deputy Mayor, addressing civic emergencies.',
+                    ],
+                    [
+                        'slug' => 'nagar-parishad-ward',
+                        'name' => 'Nagar Parishad Ward',
+                        'name_hi' => 'नगर परिषद वार्ड पार्षद (Municipal Council Ward Councillor)',
+                        'icon' => 'fa-city',
+                        'tier' => 'Medium City / Municipal Council',
+                        'authority' => 'State Municipal Acts',
+                        'work' => 'Ward road carpeting, drainage desilting, drinking water tankers, vending zone regulation, street illumination.',
+                        'functions' => 'Voting in municipal council sessions, approving ward civil works, representing ward residents in town planning.',
+                    ],
+                    [
+                        'slug' => 'nagar-panchayat-ward',
+                        'name' => 'Nagar Panchayat Ward',
+                        'name_hi' => 'नगर पंचायत वार्ड पार्षद (Town Panchayat Ward Councillor)',
+                        'icon' => 'fa-building',
+                        'tier' => 'Transitional Rural-Urban Town (Nagar Panchayat)',
+                        'authority' => 'State Municipal Acts',
+                        'work' => 'Transition town civic infrastructure, public sanitation, market cleanliness, civic certificates issuance.',
+                        'functions' => 'Formulating town development plans, monitoring ward public contracts, participating in monthly board meetings.',
+                    ],
+                    [
+                        'slug' => 'ex-politician',
+                        'name' => 'Ex-Politician',
+                        'name_hi' => 'पूर्व जनप्रतिनिधि (Senior Statesperson / Former Representative)',
+                        'icon' => 'fa-clock-rotate-left',
+                        'tier' => 'Advisory & Civic Leadership',
+                        'authority' => 'Civic Convention & Former Constitutional Tenure',
+                        'work' => 'Guiding community initiatives, mentoring emerging leaders, public policy advocacy, participating in civil society dialogues.',
+                        'functions' => 'Senior advisory status, civic mediation, historic institutional knowledge contribution to public issues.',
+                    ],
+                    [
+                        'slug' => 'political-party-office',
+                        'name' => 'Political Party Office',
+                        'name_hi' => 'राजनीतिक दल कार्यालय (Party HQ & Field Establishments)',
+                        'icon' => 'fa-flag',
+                        'tier' => 'Party Establishment & Citizen Node (Place Category)',
+                        'authority' => 'Section 29A, Representation of the People Act, 1951',
+                        'work' => 'Citizen grievance intake, party membership drives, press briefings, election campaign nerve center, worker training camps.',
+                        'functions' => 'Official contact node for Election Commission communications, submission of party declarations, booth management coordination.',
+                    ],
+                ],
+            ],
+        ];
+        ?>
+
+        <div style="display:flex; flex-direction:column; gap:22px;">
+            <?php foreach ($taxonomyClusters as $cl): ?>
+                <div style="border:1px solid var(--border-color); border-radius:var(--radius-md); overflow:hidden;">
+                    <div style="background:var(--white-surface); border-bottom:1px solid var(--border-color); border-left:5px solid <?= e($cl['cluster_color']) ?>; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <div>
+                            <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-main); margin:0;">
+                                <?= e($cl['cluster_title']) ?>
+                            </h3>
+                            <div style="font-size:0.82rem; color:var(--text-muted); font-family:'Hind', sans-serif; font-weight:600; margin-top:2px;">
+                                <?= e($cl['cluster_title_hi']) ?>
+                            </div>
+                        </div>
+                        <span class="badge-tag badge-verified" style="background:#FFFFFF; font-size:0.75rem;">
+                            <?= e($cl['cluster_badge']) ?> (<?= count($cl['types']) ?> Types)
+                        </span>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px; padding:16px; background:#FAFAFA;">
+                        <?php foreach ($cl['types'] as $tp): ?>
+                            <div style="background:#FFFFFF; border:1px solid var(--border-light); border-radius:var(--radius-md); padding:14px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; justify-content:space-between;">
+                                <div>
+                                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+                                        <div style="display:flex; align-items:center; gap:8px;">
+                                            <div style="width:34px; height:34px; border-radius:8px; background:var(--navy-light); color:var(--navy-main); display:flex; align-items:center; justify-content:center; font-size:0.95rem; flex-shrink:0;">
+                                                <i class="fas <?= e($tp['icon']) ?>"></i>
+                                            </div>
+                                            <div>
+                                                <h4 style="font-size:0.95rem; font-weight:800; color:var(--navy-main); margin:0; line-height:1.25;">
+                                                    <?= e($tp['name']) ?>
+                                                </h4>
+                                                <div style="font-size:0.78rem; color:var(--green-dark); font-family:'Hind', sans-serif; font-weight:700;">
+                                                    <?= e($tp['name_hi']) ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="cat-pill bg-blue" style="font-size:0.7rem; flex-shrink:0;">
+                                            <?= e($tp['tier']) ?>
+                                        </span>
+                                    </div>
+
+                                    <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700; margin-bottom:6px;">
+                                        <i class="fas fa-scale-balanced" style="color:var(--saffron-main);"></i> Statutory Authority: <?= e($tp['authority']) ?>
+                                    </div>
+
+                                    <div style="background:var(--white-surface); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:8px 10px; margin-bottom:8px; font-size:0.8rem; line-height:1.45;">
+                                        <div style="font-weight:800; color:var(--navy-main); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.03em;">
+                                            <i class="fas fa-briefcase" style="color:var(--green-main);"></i> Responsible Work (मुख्य कार्यक्षेत्र):
+                                        </div>
+                                        <div style="color:var(--text-secondary); margin-top:2px;">
+                                            <?= e($tp['work']) ?>
+                                        </div>
+                                    </div>
+
+                                    <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-sm); padding:8px 10px; font-size:0.8rem; line-height:1.45;">
+                                        <div style="font-weight:800; color:#92400E; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.03em;">
+                                            <i class="fas fa-certificate" style="color:#D97706;"></i> Statutory Functions &amp; Powers (अधिकार एवं कर्तव्य):
+                                        </div>
+                                        <div style="color:#78350F; margin-top:2px;">
+                                            <?= e($tp['functions']) ?>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="font-size:0.72rem; color:var(--text-muted); font-family:monospace;">
+                                        cat=<?= e($tp['slug']) ?>
+                                    </span>
+                                    <a href="<?= get_site_url('leaders?cat=' . urlencode($tp['slug'])) ?>" class="btn-profile-view" style="flex:unset; padding:5px 12px; font-size:0.76rem;">
+                                        Filter in Directory <i class="fas fa-arrow-right" style="font-size:0.68rem;"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
+    <!-- Section: Political Party Leadership Hierarchy, Morchas & Departments (BJP & Congress Rosters) -->
+    <section id="party-leaders-guide" style="background:#FFFFFF; border-radius:var(--radius-lg); border:1px solid var(--border-color); border-top:4px solid var(--navy-main); padding:24px; margin-bottom:30px; box-shadow:var(--shadow-sm);">
+        <div class="section-header" style="flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+                <h2 class="section-title" style="font-size:1.35rem; color:var(--navy-main);">
+                    <i class="fas fa-sitemap" style="color:var(--navy-accent);"></i> Political Party Leadership Hierarchy, Morchas &amp; Departments
+                </h2>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:3px;">
+                    Organizational structure of recognized political parties registered under <strong>Section 29A of the Representation of the People Act, 1951</strong>, featuring functional wings (Yuva, Mahila, Kisan, Vidhi, Vyavasayik) and live leadership lists from the <strong>Bharatiya Janata Party (BJP)</strong> and <strong>Indian National Congress (INC)</strong>.
+                </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <a href="<?= get_site_url('parties') ?>" class="btn-primary-tiranga" style="padding:7px 14px; font-size:0.82rem; background:var(--saffron-main); border-color:var(--saffron-main); color:#FFFFFF;">
+                    <i class="fas fa-flag"></i> All Political Parties
+                </a>
+                <a href="<?= get_site_url('parties#eci-party-registration') ?>" class="btn-profile-view" style="padding:7px 14px; font-size:0.82rem; border:1px solid var(--border-color); background:#FFFFFF; color:var(--navy-main);">
+                    <i class="fas fa-file-contract"></i> ECI Registration (Sec 29A)
+                </a>
+            </div>
+        </div>
+
+        <!-- 4-Tier Leadership Hierarchy Strip -->
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-main); margin-bottom:12px;">
+            <i class="fas fa-layer-group" style="color:var(--green-main);"></i> 4 Tiers of Political Party Leadership
+        </h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; margin-bottom:24px;">
+            <div style="background:var(--white-surface); border:1px solid var(--border-color); border-left:4px solid var(--saffron-main); border-radius:var(--radius-md); padding:14px;">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:var(--saffron-main); letter-spacing:0.04em;">Tier 1: Apex Leadership</div>
+                <div style="font-size:1.02rem; font-weight:800; color:var(--navy-main); margin-top:3px;">Party National President</div>
+                <div style="font-size:0.78rem; color:var(--green-dark); font-family:'Hind', sans-serif; font-weight:700;">राष्ट्रीय अध्यक्ष (Party President)</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:6px; line-height:1.45;">
+                    Statutory registered leader under Section 29A, RPA 1951. Presides over the National Working Committee / Executive, authorizes election symbols (Form A &amp; B), and appoints national office bearers and state in-charges.
+                </div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-color); border-left:4px solid var(--navy-accent); border-radius:var(--radius-md); padding:14px;">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:var(--navy-accent); letter-spacing:0.04em;">Tier 2: State / Provincial</div>
+                <div style="font-size:1.02rem; font-weight:800; color:var(--navy-main); margin-top:3px;">Party State President</div>
+                <div style="font-size:0.78rem; color:var(--green-dark); font-family:'Hind', sans-serif; font-weight:700;">प्रदेश अध्यक्ष (Pradesh / PCC Chief)</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:6px; line-height:1.45;">
+                    Head of the State Party Unit. Directs statewide election campaigns, recommends candidate panels for legislative seats, leads legislative party strategy, and appoints district committee presidents.
+                </div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-color); border-left:4px solid var(--green-main); border-radius:var(--radius-md); padding:14px;">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:var(--green-main); letter-spacing:0.04em;">Tier 3: Executive Backbone</div>
+                <div style="font-size:1.02rem; font-weight:800; color:var(--navy-main); margin-top:3px;">General Secretary / Secretary</div>
+                <div style="font-size:0.78rem; color:var(--green-dark); font-family:'Hind', sans-serif; font-weight:700;">महासचिव / संगठन मंत्री / सचिव</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:6px; line-height:1.45;">
+                    Administrative engine of the party. In-charges of state units (Prabharis), cadre management, handling statutory ECI filings (Form 24A donations and audited expenditure), and executing executive resolutions.
+                </div>
+            </div>
+            <div style="background:var(--white-surface); border:1px solid var(--border-color); border-left:4px solid #7C3AED; border-radius:var(--radius-md); padding:14px;">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:#7C3AED; letter-spacing:0.04em;">Tier 4: Grassroots District</div>
+                <div style="font-size:1.02rem; font-weight:800; color:var(--navy-main); margin-top:3px;">Party District President</div>
+                <div style="font-size:0.78rem; color:var(--green-dark); font-family:'Hind', sans-serif; font-weight:700;">जिला अध्यक्ष (District / DCC President)</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:6px; line-height:1.45;">
+                    Ground commander across revenue and organizational districts. Directs Block, Mandal, and Ward committees, guides Booth-Level Agents (BLA-1 &amp; BLA-2), organizes local civic agitations, and conducts membership drives.
+                </div>
+            </div>
+        </div>
+
+        <!-- Specialized Morchas, Wings & Departments -->
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-main); margin-bottom:12px;">
+            <i class="fas fa-users-gear" style="color:var(--saffron-main);"></i> Specialized Party Wings, Morchas &amp; Functional Departments
+        </h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; margin-bottom:24px;">
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid #3B82F6; border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.88rem; font-weight:800; color:var(--navy-main);">
+                    <i class="fas fa-bolt" style="color:#3B82F6;"></i> Yuva Morcha / Youth Wing (युवा मोर्चा / युवा कांग्रेस)
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    <strong>Work &amp; Focus:</strong> Youth mobilization, university campus outreach, unemployment issues, competitive exams transparency, paper leak protests, volunteer induction, digital street campaigns.
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                    <strong>BJP:</strong> BJYM (Tejasvi Surya) • <strong>Congress:</strong> IYC (Uday Bhanu Chib)
+                </div>
+            </div>
+
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid #EC4899; border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.88rem; font-weight:800; color:var(--navy-main);">
+                    <i class="fas fa-venus" style="color:#EC4899;"></i> Mahila Morcha / Women's Wing (महिला मोर्चा / महिला कांग्रेस)
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    <strong>Work &amp; Focus:</strong> Women political representation, Self-Help Groups (SHGs), maternal healthcare, safety advocacy, gas subsidy and ration welfare monitoring, women voter outreach.
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                    <strong>BJP:</strong> Mahila Morcha (Vanathi Srinivasan) • <strong>Congress:</strong> AIMC (Alka Lamba)
+                </div>
+            </div>
+
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid #16A34A; border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.88rem; font-weight:800; color:var(--navy-main);">
+                    <i class="fas fa-wheat-awn" style="color:#16A34A;"></i> Kisan Morcha / Farmers Front (किसान मोर्चा / किसान कांग्रेस)
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    <strong>Work &amp; Focus:</strong> Agrarian reforms, Minimum Support Price (MSP), PM-Kisan &amp; fertilizer subsidies, irrigation, cooperative societies, farmer distress redressal.
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                    <strong>BJP:</strong> Kisan Morcha (Rajkumar Chahar) • <strong>Congress:</strong> All India Kisan Congress (Sukhpal Singh Khaira)
+                </div>
+            </div>
+
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid #7C3AED; border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.88rem; font-weight:800; color:var(--navy-main);">
+                    <i class="fas fa-scale-balanced" style="color:#7C3AED;"></i> Vidhi Prakoshth / Legal &amp; RTI Cell (विधि प्रकोष्ठ / लीगल विभाग)
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    <strong>Work &amp; Focus:</strong> ECI representations, candidate affidavit scrutiny, election petitions, legal defense of party cadres, PILs, and RTI inquiries on public issues.
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                    <strong>BJP:</strong> National Legal Cell • <strong>Congress:</strong> AICC Legal, Human Rights &amp; RTI Department (Vivek Tankha / Dr. Abhishek Manu Singhvi)
+                </div>
+            </div>
+
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid #D97706; border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.88rem; font-weight:800; color:var(--navy-main);">
+                    <i class="fas fa-store" style="color:#D97706;"></i> Vyavasayik &amp; Vyapar Prakoshth (व्यावसायिक एवं व्यापार प्रकोष्ठ / AIPC)
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    <strong>Work &amp; Focus:</strong> MSME traders, wholesale &amp; retail mandi associations, GST simplification, ease of doing business, white-collar professionals engagement.
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                    <strong>BJP:</strong> Vyapar Prakoshth / Industry &amp; Commerce Cell • <strong>Congress:</strong> All India Professionals' Congress (Praveen Chakravarty) &amp; Traders Cell
+                </div>
+            </div>
+
+            <div style="background:var(--white-surface); border:1px solid var(--border-light); border-left:3px solid #0F172A; border-radius:var(--radius-sm); padding:12px 14px;">
+                <div style="font-size:0.88rem; font-weight:800; color:var(--navy-main);">
+                    <i class="fas fa-bullhorn" style="color:#0F172A;"></i> IT, Social Media &amp; Media Cell (आईटी, सोशल मीडिया एवं संचार विभाग)
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; line-height:1.45;">
+                    <strong>Work &amp; Focus:</strong> Digital narrative, fact-checking, counter-misinformation, election war rooms, live broadcast operations, and press briefing coordination.
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                    <strong>BJP:</strong> IT &amp; Social Media (Amit Malviya) • <strong>Congress:</strong> Communications (Jairam Ramesh) &amp; Social Media (Supriya Shrinate)
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparative Leadership Matrix: BJP & Congress Lists -->
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-main); margin-bottom:12px;">
+            <i class="fas fa-handshake-angle" style="color:var(--navy-accent);"></i> Comparative Leadership Matrix — BJP &amp; Congress (INC)
+        </h3>
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.84rem; text-align:left;">
+                <thead>
+                    <tr style="border-bottom:2px solid var(--border-color); background:var(--white-surface); color:var(--navy-main);">
+                        <th style="padding:10px;">Organizational Level / Wing</th>
+                        <th style="padding:10px;">Bharatiya Janata Party (BJP)</th>
+                        <th style="padding:10px;">Indian National Congress (INC)</th>
+                        <th style="padding:10px;">Core Statutory &amp; Field Functions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">National President (राष्ट्रीय अध्यक्ष)</td>
+                        <td style="padding:10px; color:var(--text-primary); font-weight:700;">
+                            J.P. Nadda
+                            <div style="font-size:0.76rem; color:var(--text-muted); font-weight:400;">Union Cabinet Minister, Ex-Himachal Minister</div>
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary); font-weight:700;">
+                            Mallikarjun Kharge
+                            <div style="font-size:0.76rem; color:var(--text-muted); font-weight:400;">Leader of Opposition in Rajya Sabha, Ex-Union Minister</div>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">Form A &amp; B symbol sign-off, National Executive &amp; CWC head, coalition approvals.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">Key General Secretaries (महासचिव / संगठन)</td>
+                        <td style="padding:10px; color:var(--text-primary); line-height:1.45;">
+                            <strong>B.L. Santhosh</strong> (Organisation)<br>
+                            <strong>Arun Singh</strong> (Headquarters, MP RS)<br>
+                            <strong>Kailash Vijayvargiya</strong>, <strong>Sunil Bansal</strong>, <strong>Tarun Chugh</strong>, <strong>Vinod Tawde</strong>
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary); line-height:1.45;">
+                            <strong>K.C. Venugopal</strong> (Organisation, MP LS)<br>
+                            <strong>Priyanka Gandhi Vadra</strong> (MP LS - Wayanad)<br>
+                            <strong>Jairam Ramesh</strong> (Communications, MP RS)<br>
+                            <strong>Randeep Surjewala</strong>, <strong>Sachin Pilot</strong>, <strong>Kumari Selja</strong>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">State-in-charges (Prabharis), ECI statutory returns (Sec 29C), cadre operations.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">State Presidents (प्रदेश अध्यक्ष - Sample States)</td>
+                        <td style="padding:10px; color:var(--text-primary); line-height:1.45;">
+                            • Bihar: <strong>Dr. Dilip Kumar Jaiswal</strong> (MLC)<br>
+                            • UP: <strong>Bhupendra Singh Chaudhary</strong> (MLC)<br>
+                            • Maharashtra: <strong>Chandrashekhar Bawankule</strong><br>
+                            • WB: <strong>Dr. Sukanta Majumdar</strong> (MP, MoS)<br>
+                            • Rajasthan: <strong>Madan Rathore</strong> (MP RS)<br>
+                            • Telangana: <strong>G. Kishan Reddy</strong> (Cabinet Min)
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary); line-height:1.45;">
+                            • Bihar: <strong>Dr. Akhilesh Prasad Singh</strong> (MP RS)<br>
+                            • UP: <strong>Ajay Rai</strong> (Ex-MLA)<br>
+                            • Maharashtra: <strong>Nana Patole</strong> (MLA)<br>
+                            • Karnataka: <strong>D.K. Shivakumar</strong> (Dy CM)<br>
+                            • Rajasthan: <strong>Govind Singh Dotasra</strong> (MLA)<br>
+                            • Telangana: <strong>B. Mahesh Kumar Goud</strong> (MLC)
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">Pradesh Executive head, state candidate lists, district committee appointments, rallies.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">Youth Wing (युवा मोर्चा / युवा कांग्रेस)</td>
+                        <td style="padding:10px; color:var(--text-primary); font-weight:700;">
+                            Bharatiya Janata Yuva Morcha (BJYM)<br>
+                            <span style="font-weight:400; color:var(--text-secondary);">President: <strong>Tejasvi Surya</strong> (MP Lok Sabha)</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary); font-weight:700;">
+                            Indian Youth Congress (IYC)<br>
+                            <span style="font-weight:400; color:var(--text-secondary);">President: <strong>Uday Bhanu Chib</strong></span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">College campus campaigns, youth rallies, paper leak &amp; unemployment agitations.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">Women's Wing (महिला मोर्चा / महिला कांग्रेस)</td>
+                        <td style="padding:10px; color:var(--text-primary); font-weight:700;">
+                            BJP Mahila Morcha<br>
+                            <span style="font-weight:400; color:var(--text-secondary);">President: <strong>Vanathi Srinivasan</strong> (MLA)</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary); font-weight:700;">
+                            All India Mahila Congress (AIMC)<br>
+                            <span style="font-weight:400; color:var(--text-secondary);">President: <strong>Alka Lamba</strong> (Ex-MLA)</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">Women voter outreach, self-help groups, safety advocacy, nutrition programs.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">Farmers Wing (किसान मोर्चा / किसान कांग्रेस)</td>
+                        <td style="padding:10px; color:var(--text-primary); font-weight:700;">
+                            BJP Kisan Morcha<br>
+                            <span style="font-weight:400; color:var(--text-secondary);">President: <strong>Rajkumar Chahar</strong> (MP LS)</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary); font-weight:700;">
+                            All India Kisan Congress<br>
+                            <span style="font-weight:400; color:var(--text-secondary);">Chairman: <strong>Sukhpal Singh Khaira</strong> (MLA)</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">Kisan sammelans, MSP advocacy, fertilizer &amp; irrigation grievances.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">Legal &amp; RTI Cell (विधि प्रकोष्ठ)</td>
+                        <td style="padding:10px; color:var(--text-primary);">
+                            <strong>BJP National Legal Cell</strong><br>
+                            <span style="font-size:0.76rem; color:var(--text-muted);">State panels of advocates</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary);">
+                            <strong>AICC Legal, Human Rights &amp; RTI Dept</strong><br>
+                            <span style="font-size:0.76rem; color:var(--text-muted);">Vivek Tankha (MP RS), Dr. A.M. Singhvi</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">Election petitions, candidate affidavit vetting, ECI legal notices, RTI filings.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">Business &amp; Traders Cell (व्यापार प्रकोष्ठ / AIPC)</td>
+                        <td style="padding:10px; color:var(--text-primary);">
+                            <strong>BJP Vyapar Prakoshth</strong><br>
+                            <span style="font-size:0.76rem; color:var(--text-muted);">National Traders &amp; Industry Cell</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary);">
+                            <strong>All India Professionals' Congress (AIPC)</strong><br>
+                            <span style="font-size:0.76rem; color:var(--text-muted);">Praveen Chakravarty &amp; All India Traders Cell</span>
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">MSME representations, GST recommendations, retail traders advocacy.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:10px; font-weight:800; color:var(--navy-main);">District Presidents (जिला अध्यक्ष)</td>
+                        <td style="padding:10px; color:var(--text-primary);">
+                            <strong>Jila Adhyaksh</strong> in all ~800+ organizational districts
+                        </td>
+                        <td style="padding:10px; color:var(--text-primary);">
+                            <strong>DCC Presidents</strong> across all District Congress Committees
+                        </td>
+                        <td style="padding:10px; color:var(--text-secondary); line-height:1.4;">Booth management (BLA-1 &amp; 2), mandal committees, municipal candidate vetting.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 
 </main>
 

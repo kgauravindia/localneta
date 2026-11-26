@@ -206,7 +206,10 @@ require_once __DIR__ . '/includes/header.php';
             <p>Official voter registration portals, electoral roll search, upcoming election schedules, and civic rights explainers.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <a href="#upcoming-elections" class="btn-primary-tiranga" style="padding:8px 16px; font-size:0.85rem;">
+            <a href="#election-acts-rules" class="btn-primary-tiranga" style="padding:8px 16px; font-size:0.85rem;">
+                <i class="fas fa-scale-balanced"></i> Election Acts &amp; Rules
+            </a>
+            <a href="#upcoming-elections" class="btn-profile-view" style="padding:8px 16px; font-size:0.85rem; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.15); color:#FFFFFF;">
                 <i class="fas fa-calendar-days"></i> Upcoming Elections
             </a>
             <a href="<?= get_site_url('parties') ?>" class="btn-green-tiranga" style="padding:8px 16px; font-size:0.85rem;">
@@ -632,6 +635,373 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
                 <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener" class="btn-green-tiranga" style="font-size:0.75rem; padding:4px 10px; text-decoration:none;">
                     Enroll via Form 6 <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statutory Election Acts & Rules Section (MP, MLA, MLC) -->
+    <section id="election-acts-rules" style="background:#FFFFFF; border-radius:var(--radius-lg); border:1px solid var(--border-color); border-top:4px solid var(--saffron-main); padding:24px; margin-bottom:30px; box-shadow:var(--shadow-sm);">
+        <div class="section-header" style="flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+                <div style="display:inline-flex; align-items:center; gap:6px; background:var(--saffron-light); color:var(--saffron-dark); padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">
+                    <i class="fas fa-book-bookmark"></i> Constitutional &amp; Statutory Legal Framework
+                </div>
+                <h2 class="section-title" style="margin-bottom:4px;">
+                    <i class="fas fa-scale-balanced" style="color:var(--saffron-main);"></i> Statutory Acts &amp; Rules Governing Elections of MP, MLA &amp; MLC
+                </h2>
+                <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+                    Complete civic and legal guide to the constitutional mandates, Parliamentary statutes, statutory election rules, and ECI regulatory orders governing the qualifications, election procedures, expenditure limits, security deposits, and disqualification grounds for <strong>Members of Parliament (Lok Sabha &amp; Rajya Sabha)</strong>, <strong>Members of Legislative Assembly (MLAs)</strong>, and <strong>Members of Legislative Council (MLCs)</strong>.
+                </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <a href="https://www.eci.gov.in/acts-rules-regulations" target="_blank" rel="noopener" class="badge-tag badge-verified" style="text-decoration:none; padding:6px 12px; font-size:0.8rem;">
+                    <i class="fas fa-gavel"></i> ECI Legal Manual <i class="fas fa-external-link-alt" style="font-size:0.65rem;"></i>
+                </a>
+                <a href="https://www.eci.gov.in/handbooks" target="_blank" rel="noopener" class="badge-tag badge-elected" style="text-decoration:none; padding:6px 12px; font-size:0.8rem;">
+                    <i class="fas fa-book-open"></i> ECI Handbooks <i class="fas fa-external-link-alt" style="font-size:0.65rem;"></i>
+                </a>
+                <a href="https://www.eci.gov.in/mcc/" target="_blank" rel="noopener" class="badge-tag badge-unverified" style="text-decoration:none; padding:6px 12px; font-size:0.8rem;">
+                    <i class="fas fa-shield-halved"></i> Model Code (MCC) <i class="fas fa-external-link-alt" style="font-size:0.65rem;"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Key Legal Metrics Strip -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:24px;">
+            <div style="background:var(--saffron-light); border-left:4px solid var(--saffron-main); border-radius:var(--radius-md); padding:12px 14px;">
+                <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--saffron-dark); letter-spacing:0.4px;">Primary Parliamentary Acts</div>
+                <div style="font-size:1.35rem; font-weight:800; color:var(--navy-main); margin-top:2px;">RPA 1950 &amp; 1951</div>
+                <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Representation of the People Acts (Core Statutes)</div>
+            </div>
+            <div style="background:var(--navy-light); border-left:4px solid var(--navy-accent); border-radius:var(--radius-md); padding:12px 14px;">
+                <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--navy-accent); letter-spacing:0.4px;">Age Qualifications</div>
+                <div style="font-size:1.35rem; font-weight:800; color:var(--navy-main); margin-top:2px;">25 &amp; 30 Years</div>
+                <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">25 yrs (LS &amp; MLA) &bull; 30 yrs (RS &amp; MLC)</div>
+            </div>
+            <div style="background:var(--green-light); border-left:4px solid var(--green-main); border-radius:var(--radius-md); padding:12px 14px;">
+                <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--green-dark); letter-spacing:0.4px;">Security Deposits (Sec 34)</div>
+                <div style="font-size:1.35rem; font-weight:800; color:var(--navy-main); margin-top:2px;">₹25,000 / ₹10,000</div>
+                <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">50% concession for SC/ST; forfeit if &lt; 1/6th votes</div>
+            </div>
+            <div style="background:var(--bg-light); border-left:4px solid #b91c1c; border-radius:var(--radius-md); padding:12px 14px;">
+                <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:#b91c1c; letter-spacing:0.4px;">Disqualification Bar (Sec 8)</div>
+                <div style="font-size:1.35rem; font-weight:800; color:var(--navy-main); margin-top:2px;">2+ Years Prison</div>
+                <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Instant unseating + 6 yrs ban post-release</div>
+            </div>
+        </div>
+
+        <!-- Comparative Statutory Matrix Table: MP (LS/RS) vs MLA vs MLC -->
+        <div style="margin-bottom:28px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h3 style="font-size:1.05rem; font-weight:700; color:var(--navy-main); margin:0; display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-table-list" style="color:var(--saffron-main);"></i> Comparative Statutory Matrix: Election of MP, MLA &amp; MLC
+                </h3>
+                <span style="font-size:0.8rem; color:var(--text-muted);">
+                    Comparison under Constitution of India, RPA 1950, RPA 1951, and Conduct of Elections Rules 1961
+                </span>
+            </div>
+
+            <div class="table-container" style="border:1px solid var(--border-color); border-radius:var(--radius-md); overflow-x:auto;">
+                <table class="data-table" style="margin:0;">
+                    <thead>
+                        <tr>
+                            <th style="min-width:180px;">Legislative Office / House</th>
+                            <th style="min-width:120px;">Constitutional Basis</th>
+                            <th style="text-align:center; min-width:90px;">Min. Age</th>
+                            <th style="min-width:170px;">Electoral College &amp; System</th>
+                            <th style="min-width:140px;">Tenure &amp; Dissolution</th>
+                            <th style="min-width:130px;">Security Deposit</th>
+                            <th style="min-width:150px;">Expenditure Ceiling (Rule 90)</th>
+                            <th style="min-width:190px;">Key Disqualification Ground</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Row 1: MP (Lok Sabha) -->
+                        <tr>
+                            <td>
+                                <strong style="color:var(--navy-main); font-size:0.95rem;">MP (Lok Sabha)</strong>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">House of the People &bull; Lower House of Parliament</div>
+                            </td>
+                            <td>
+                                <span class="badge-tag badge-verified" style="font-size:0.75rem;">Arts. 81, 84, 102</span>
+                            </td>
+                            <td style="text-align:center;">
+                                <strong style="color:var(--saffron-dark); font-size:0.95rem;">25 Years</strong>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--navy-main); font-weight:600;">Universal Adult Suffrage</span>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">First-Past-The-Post (FPTP) across 543 Parliamentary Constituencies</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--text-secondary);"><strong>5 Years</strong> (Subject to early dissolution by President under Art. 85)</span>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--navy-main); font-weight:700;">₹25,000</span>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">(₹12,500 for SC/ST) &bull; Forfeited if &lt; 1/6th votes</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:#046A38; font-weight:700;">₹95 Lakh</span>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">(₹75 Lakh in smaller States/UTs)</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.78rem; color:var(--text-secondary);">RPA Sec 8 (2+ yr sentence), Office of Profit, 10th Schedule defection, failure to file expenses within 30 days</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2: MP (Rajya Sabha) -->
+                        <tr>
+                            <td>
+                                <strong style="color:var(--navy-main); font-size:0.95rem;">MP (Rajya Sabha)</strong>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">Council of States &bull; Upper House of Parliament</div>
+                            </td>
+                            <td>
+                                <span class="badge-tag badge-verified" style="font-size:0.75rem;">Arts. 80, 84, 102</span>
+                            </td>
+                            <td style="text-align:center;">
+                                <strong style="color:var(--navy-accent); font-size:0.95rem;">30 Years</strong>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--navy-main); font-weight:600;">Elected State MLAs</span>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">Proportional Representation by Single Transferable Vote (STV) + 12 Nominated</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--text-secondary);"><strong>6 Years</strong> &bull; Permanent House (1/3rd retire every 2 years)</span>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--navy-main); font-weight:700;">₹10,000</span>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">(₹5,000 for SC/ST)</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">No Statutory Limit</span>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">(Indirect legislative poll)</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.78rem; color:var(--text-secondary);">Office of Profit, disqualification under RPA 1951, Tenth Schedule defection (open ballot inspection by party agent)</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3: MLA (Vidhan Sabha) -->
+                        <tr>
+                            <td>
+                                <strong style="color:var(--navy-main); font-size:0.95rem;">MLA (Vidhan Sabha)</strong>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">Legislative Assembly &bull; Primary State Legislature</div>
+                            </td>
+                            <td>
+                                <span class="badge-tag badge-elected" style="font-size:0.75rem;">Arts. 168, 170, 173, 191</span>
+                            </td>
+                            <td style="text-align:center;">
+                                <strong style="color:var(--saffron-dark); font-size:0.95rem;">25 Years</strong>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--navy-main); font-weight:600;">Universal Adult Suffrage</span>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">Direct FPTP election across Assembly Constituencies (4,123 ACs nationwide)</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--text-secondary);"><strong>5 Years</strong> (Subject to early dissolution by Governor under Art. 174)</span>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--navy-main); font-weight:700;">₹10,000</span>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">(₹5,000 for SC/ST) &bull; Forfeited if &lt; 1/6th votes</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:#046A38; font-weight:700;">₹40 Lakh</span>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">(₹28 Lakh in smaller States/UTs)</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.78rem; color:var(--text-secondary);">RPA Sec 8 conviction, corrupt practices (Sec 123), Office of Profit under State/Union, Tenth Schedule Anti-Defection</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 4: MLC (Vidhan Parishad) -->
+                        <tr>
+                            <td>
+                                <strong style="color:var(--navy-main); font-size:0.95rem;">MLC (Vidhan Parishad)</strong>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">Legislative Council &bull; Upper House in 6 States (UP, BR, MH, KA, AP, TS)</div>
+                            </td>
+                            <td>
+                                <span class="badge-tag badge-elected" style="font-size:0.75rem;">Arts. 168, 171, 173, 191</span>
+                            </td>
+                            <td style="text-align:center;">
+                                <strong style="color:var(--navy-accent); font-size:0.95rem;">30 Years</strong>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--navy-main); font-weight:600;">Multi-Tier Electoral College</span>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">1/3rd by MLAs, 1/3rd by Local Bodies, 1/12th by Graduates, 1/12th by Teachers, 1/6th Nominated</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--text-secondary);"><strong>6 Years</strong> &bull; Permanent House (1/3rd retire every 2 years)</span>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--navy-main); font-weight:700;">₹10,000</span>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">(₹5,000 for SC/ST)</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">No Statutory Limit</span>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">(Council constituencies)</div>
+                            </td>
+                            <td>
+                                <span style="font-size:0.78rem; color:var(--text-secondary);">RPA Sec 8 disqualifications, Office of Profit (Art. 191), Tenth Schedule defection, non-ordinarily resident in State</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4-Pillar Detailed Statutory Acts & Rules Breakdown -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin-bottom:26px;">
+            
+            <!-- Pillar 1: RPA 1950 -->
+            <div style="background:#FBFBFC; border:1px solid var(--border-color); border-top:3px solid var(--saffron-main); border-radius:var(--radius-md); padding:18px; display:flex; flex-direction:column;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <div style="width:36px; height:36px; border-radius:50%; background:var(--saffron-light); color:var(--saffron-dark); display:flex; align-items:center; justify-content:center; font-size:1rem;">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size:0.98rem; font-weight:700; color:var(--navy-main); margin:0;">Representation of the People Act, 1950</h4>
+                        <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Act 43 of 1950 &bull; Voter Rolls &amp; Seats</span>
+                    </div>
+                </div>
+                <p style="font-size:0.83rem; color:var(--text-secondary); line-height:1.55; margin-bottom:12px; flex:1;">
+                    Governs seat allocation in Lok Sabha and State Assemblies, delimitation of constituencies, voter qualifications, and statutory preparation of Electoral Rolls. Establishes the administrative hierarchy of <strong>Chief Electoral Officers (CEO)</strong>, <strong>District Election Officers (DEO)</strong>, and <strong>Electoral Registration Officers (ERO)</strong>.
+                </p>
+                <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:8px 10px; font-size:0.75rem; color:var(--navy-main); line-height:1.45;">
+                    <strong>Key Statutory Forms:</strong><br>
+                    &bull; <strong>Form 6:</strong> New voter enrollment (4 qualifying dates: 1 Jan, 1 Apr, 1 Jul, 1 Oct)<br>
+                    &bull; <strong>Form 7 &amp; 8:</strong> Roll objection, deletion, correction &amp; shifting<br>
+                    &bull; <strong>Forms 18 &amp; 19:</strong> Enrollment in MLC Graduates' &amp; Teachers' constituencies
+                </div>
+            </div>
+
+            <!-- Pillar 2: RPA 1951 -->
+            <div style="background:#FBFBFC; border:1px solid var(--border-color); border-top:3px solid var(--navy-accent); border-radius:var(--radius-md); padding:18px; display:flex; flex-direction:column;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <div style="width:36px; height:36px; border-radius:50%; background:var(--navy-light); color:var(--navy-accent); display:flex; align-items:center; justify-content:center; font-size:1rem;">
+                        <i class="fas fa-check-to-slot"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size:0.98rem; font-weight:700; color:var(--navy-main); margin:0;">Representation of the People Act, 1951</h4>
+                        <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Act 43 of 1951 &bull; Conduct &amp; Disqualification</span>
+                    </div>
+                </div>
+                <p style="font-size:0.83rem; color:var(--text-secondary); line-height:1.55; margin-bottom:12px; flex:1;">
+                    Governs the operational conduct of elections, qualifications, and strict disqualifications for MPs and MLAs. Mandates the submission of certified <strong>Form 26 Affidavits</strong> detailing criminal cases, assets, and liabilities under Sections 33A and 33B.
+                </p>
+                <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:8px 10px; font-size:0.75rem; color:var(--navy-main); line-height:1.45;">
+                    <strong>Key Statutory Sections:</strong><br>
+                    &bull; <strong>Section 8:</strong> 2+ year conviction = immediate disqualification + 6 years<br>
+                    &bull; <strong>Section 10A:</strong> Disqualification for non-submission of expense account<br>
+                    &bull; <strong>Section 29A:</strong> Statutory registration of Political Parties with ECI<br>
+                    &bull; <strong>Section 80:</strong> Election Petitions exclusively before the High Court
+                </div>
+            </div>
+
+            <!-- Pillar 3: Conduct of Elections Rules 1961 -->
+            <div style="background:#FBFBFC; border:1px solid var(--border-color); border-top:3px solid var(--green-main); border-radius:var(--radius-md); padding:18px; display:flex; flex-direction:column;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <div style="width:36px; height:36px; border-radius:50%; background:var(--green-light); color:var(--green-main); display:flex; align-items:center; justify-content:center; font-size:1rem;">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size:0.98rem; font-weight:700; color:var(--navy-main); margin:0;">Conduct of Elections Rules, 1961 &amp; Symbols Order</h4>
+                        <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Rules Framed u/s 169 &bull; EVM, VVPAT &amp; Allotment</span>
+                    </div>
+                </div>
+                <p style="font-size:0.83rem; color:var(--text-secondary); line-height:1.55; margin-bottom:12px; flex:1;">
+                    Prescribes day-to-day procedures for Returning Officers: candidate nomination scrutiny, withdrawal, EVM &amp; VVPAT voting (Rules 49A to 49X), postal voting (Rules 18 &amp; 27A for 85+ and PwD), and mandatory physical counting of VVPAT slips across 5 random polling booths per assembly segment.
+                </p>
+                <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:8px 10px; font-size:0.75rem; color:var(--navy-main); line-height:1.45;">
+                    <strong>Symbols &amp; Expense Norms:</strong><br>
+                    &bull; <strong>Symbols Order 1968:</strong> Recognition of National &amp; State parties; symbol dispute adjudication under Para 15<br>
+                    &bull; <strong>Rule 90:</strong> Expense ceiling capped at ₹95 Lakh (LS) and ₹40 Lakh (MLA)
+                </div>
+            </div>
+
+            <!-- Pillar 4: Constitutional Disqualifications & 10th Schedule -->
+            <div style="background:#FBFBFC; border:1px solid var(--border-color); border-top:3px solid #6b7280; border-radius:var(--radius-md); padding:18px; display:flex; flex-direction:column;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <div style="width:36px; height:36px; border-radius:50%; background:var(--bg-light); color:#374151; display:flex; align-items:center; justify-content:center; font-size:1rem;">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size:0.98rem; font-weight:700; color:var(--navy-main); margin:0;">Constitutional Disqualifications &amp; Anti-Defection</h4>
+                        <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Arts. 102 &amp; 191 &bull; Tenth Schedule (52nd Amend.)</span>
+                    </div>
+                </div>
+                <p style="font-size:0.83rem; color:var(--text-secondary); line-height:1.55; margin-bottom:12px; flex:1;">
+                    Bars any MP, MLA, or MLC from holding an <strong>Office of Profit</strong> under Union or State governments, being of unsound mind, or an undischarged insolvent. The <strong>Tenth Schedule</strong> disqualifies members who defect or vote contrary to party whip, subject to 2/3rd legislative party merger exception.
+                </p>
+                <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:8px 10px; font-size:0.75rem; color:var(--navy-main); line-height:1.45;">
+                    <strong>Judicial Precedents:</strong><br>
+                    &bull; <em>Lily Thomas (2013):</em> Struck down Sec 8(4) RPA &ndash; conviction causes instant disqualification<br>
+                    &bull; <em>Kihoto Hollohan (1992):</em> Speaker's defection ruling subject to judicial review
+                </div>
+            </div>
+        </div>
+
+        <!-- Official ECI Legal Handbooks & Gazettes Bar -->
+        <div style="background:linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                <div>
+                    <h4 style="font-size:0.96rem; font-weight:700; color:var(--navy-main); margin:0; display:flex; align-items:center; gap:6px;">
+                        <i class="fas fa-file-shield" style="color:var(--navy-accent);"></i> Official ECI Election Handbooks, Compendiums &amp; Affidavits
+                    </h4>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">Direct statutory references published by the Election Commission of India under Article 324</span>
+                </div>
+                <span class="badge-tag badge-verified" style="font-size:0.75rem;"><i class="fas fa-gavel"></i> Statutory References</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+                <a href="https://www.eci.gov.in/acts-rules-regulations" target="_blank" rel="noopener" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="width:32px; height:32px; border-radius:50%; background:var(--saffron-light); color:var(--saffron-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <strong style="color:var(--navy-main); font-size:0.86rem; display:block;">ECI Legal Manual (Acts)</strong>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Full official texts of RPA 1950, RPA 1951, and all statutory election amendments.</span>
+                    </div>
+                </a>
+
+                <a href="https://www.eci.gov.in/handbooks" target="_blank" rel="noopener" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="width:32px; height:32px; border-radius:50%; background:var(--navy-light); color:var(--navy-accent); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div>
+                        <strong style="color:var(--navy-main); font-size:0.86rem; display:block;">Candidate Handbooks</strong>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Official statutory instructions for Returning Officers, candidates, and election agents.</span>
+                    </div>
+                </a>
+
+                <a href="https://www.eci.gov.in/mcc/" target="_blank" rel="noopener" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="width:32px; height:32px; border-radius:50%; background:var(--green-light); color:var(--green-main); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <strong style="color:var(--navy-main); font-size:0.86rem; display:block;">Model Code of Conduct (MCC)</strong>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Statutory guidelines on political rallies, public speeches, government machinery, and ethics.</span>
+                    </div>
+                </a>
+
+                <a href="https://affidavit.eci.gov.in/" target="_blank" rel="noopener" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="width:32px; height:32px; border-radius:50%; background:var(--navy-light); color:var(--navy-accent); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <strong style="color:var(--navy-main); font-size:0.86rem; display:block;">Candidate Affidavits (Form 26)</strong>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Public inspection of certified criminal antecedents, assets &amp; liabilities affidavits.</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Bottom Statutory Election Petition Note -->
+            <div style="margin-top:14px; padding:10px 14px; background:#FFFFFF; border-radius:var(--radius-sm); border:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <div style="font-size:0.82rem; color:var(--navy-main); display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-landmark-flag" style="color:var(--saffron-main);"></i>
+                    <span><strong>Statutory Dispute Mechanism (Part VI, RPA 1951):</strong> Election disputes for any MP, MLA, or MLC cannot be questioned through ordinary civil suits; they can only be challenged via an <strong>Election Petition</strong> presented to the respective State High Court within <strong>45 days</strong> from the date of result declaration.</span>
+                </div>
+                <a href="https://www.eci.gov.in/acts-rules-regulations" target="_blank" rel="noopener" class="btn-primary-tiranga" style="font-size:0.75rem; padding:4px 10px; text-decoration:none;">
+                    Read RPA 1951 <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i>
                 </a>
             </div>
         </div>

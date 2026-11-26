@@ -802,9 +802,21 @@ require_once __DIR__ . '/includes/header.php';
     <?php endif; ?>
 
     <!-- Bottom Source Citation Strip -->
-    <div style="background:#FFFFFF; border:1px solid var(--border-color); border-left:4px solid var(--green-main); border-radius:var(--radius-md); padding:12px 18px; margin-top:24px; font-size:0.82rem; color:var(--text-muted); box-shadow:var(--shadow-sm);">
-        <i class="fas fa-file-contract" style="color:var(--green-main); margin-right:6px;"></i>
-        Source: <a href="<?= get_site_url('source#source-eci') ?>" style="color:var(--navy-main); font-weight:700; text-decoration:underline;"><?= e($sourceCitation) ?></a>
+    <div style="background:#FFFFFF; border:1px solid var(--border-color); border-left:4px solid var(--green-main); border-radius:var(--radius-md); padding:12px 18px; margin-top:24px; font-size:0.82rem; color:var(--text-muted); box-shadow:var(--shadow-sm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+            <i class="fas fa-file-contract" style="color:var(--green-main); margin-right:6px;"></i>
+            Source: <a href="<?= get_site_url('source#source-eci') ?>" style="color:var(--navy-main); font-weight:700; text-decoration:underline;"><?= e($sourceCitation) ?></a>
+            <span style="margin:0 6px; color:var(--border-color);">|</span>
+            Statutory Registration under Section 29A, RPA 1951.
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <a href="<?= get_site_url('parties#eci-party-registration') ?>" style="color:var(--saffron-main); font-weight:700; text-decoration:none;">
+                <i class="fas fa-book-open"></i> ECI Registration Guide
+            </a>
+            <a href="https://www.eci.gov.in/political-party-registration" target="_blank" rel="noopener noreferrer" style="color:var(--navy-main); font-weight:700; text-decoration:none;">
+                <i class="fas fa-external-link-alt"></i> ECI Portal
+            </a>
+        </div>
     </div>
 
 </main>
