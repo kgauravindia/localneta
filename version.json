@@ -1,16 +1,16 @@
 {
   "name": "LocalNeta",
-  "version": "1.2.8",
-  "codename": "Tiranga Civic & 25 Leader Types & Party Wings",
-  "released_at": "2026-11-26",
+  "version": "1.2.9",
+  "codename": "Tiranga Civic, Court Jurisprudence & Local RPA 1951 PDF",
+  "released_at": "2026-11-27",
   "repository": "https://github.com/kgauravindia/localneta.git",
   "branch": "main",
   "highlights": [
+    "Locally hosted, guaranteed-accessible official publication of The Representation of the People Act, 1951 (Act No. 43 of 1951) & RPA 1950 eliminating government portal downtime",
+    "High Court Election Petitions (Section 80/80A RPA 1951) and Supreme Court Appeals (Section 116A) framework with landmark constitutional jurisprudence (Indira Gandhi, ADR, Lily Thomas, PUCL NOTA)",
     "Comprehensive taxonomy definitions for all 25 representative types (Roles, Works & Statutory Functions) across Union, State, Panchayati Raj, Gram Kachehri, and Urban bodies",
     "Political Party Leadership Hierarchy (National President, State President, General Secretary, District President) with Morchas & Departments (Yuva, Mahila, Kisan, Vidhi, Vyavasayik) citing live BJP & Congress rosters",
     "ECI Political Party Registration Guidelines under Section 29A RPA 1951, PPMS tracking portal, and Symbols Order 1968 classification matrix",
-    "Statutory Election Acts & Rules guide for MP, MLA & MLC with comparative legal matrix (RPA 1950, RPA 1951, Conduct of Elections Rules 1961, Tenth Schedule)",
-    "LocalNeta Studio 4 Days of Chhath Puja poster maker (Nahaye-Khaye, Kharna, Pahla Arg, Dusra Arg in Hindi) with auto user profile photo integration",
-    "TRAI DLT-approved OTP SMS integration with sender LONETA, template LONETA_OTP (1277179438546154323) and OfferPlant bulk messaging functions"
+    "Statutory Election Acts & Rules guide for MP, MLA & MLC with comparative legal matrix (RPA 1950, RPA 1951, Conduct of Elections Rules 1961, Tenth Schedule)"
   ]
 }

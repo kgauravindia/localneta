@@ -1579,6 +1579,9 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <a href="<?= get_site_url('assets/docs/the-representation-of-the-people-act-1951.pdf') ?>" target="_blank" download class="btn-profile-view" style="padding:7px 14px; font-size:0.82rem; border:1px solid #FECACA; background:#FEF2F2; color:#991B1B;">
+                    <i class="fas fa-file-pdf" style="color:#DC2626;"></i> RPA 1951 Act (PDF)
+                </a>
                 <a href="<?= get_site_url('parties') ?>" class="btn-primary-tiranga" style="padding:7px 14px; font-size:0.82rem; background:var(--saffron-main); border-color:var(--saffron-main); color:#FFFFFF;">
                     <i class="fas fa-flag"></i> All Political Parties
                 </a>

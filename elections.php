@@ -872,6 +872,14 @@ require_once __DIR__ . '/includes/header.php';
                     &bull; <strong>Form 7 &amp; 8:</strong> Roll objection, deletion, correction &amp; shifting<br>
                     &bull; <strong>Forms 18 &amp; 19:</strong> Enrollment in MLC Graduates' &amp; Teachers' constituencies
                 </div>
+                <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <a href="<?= get_site_url('assets/docs/the-representation-of-the-people-act-1950.pdf') ?>" target="_blank" download class="btn-profile-view" style="flex:unset; padding:5px 10px; font-size:0.75rem; border:1px solid #FECACA; background:#FEF2F2; color:#991B1B;">
+                        <i class="fas fa-file-pdf" style="color:#DC2626;"></i> RPA 1950 Act (PDF)
+                    </a>
+                    <a href="https://eci.gov.in/acts-rules-regulations" target="_blank" rel="noopener noreferrer" class="btn-profile-view" style="flex:unset; padding:5px 10px; font-size:0.75rem;">
+                        <i class="fas fa-landmark"></i> ECI Manual Portal
+                    </a>
+                </div>
             </div>
 
             <!-- Pillar 2: RPA 1951 -->
@@ -894,6 +902,17 @@ require_once __DIR__ . '/includes/header.php';
                     &bull; <strong>Section 10A:</strong> Disqualification for non-submission of expense account<br>
                     &bull; <strong>Section 29A:</strong> Statutory registration of Political Parties with ECI<br>
                     &bull; <strong>Section 80:</strong> Election Petitions exclusively before the High Court
+                </div>
+                <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <a href="<?= get_site_url('assets/docs/the-representation-of-the-people-act-1951.pdf') ?>" target="_blank" download class="btn-primary-tiranga" style="flex:unset; padding:5px 12px; font-size:0.75rem; background:#DC2626; border-color:#DC2626; color:#FFFFFF;">
+                        <i class="fas fa-file-pdf"></i> Download Official RPA 1951 Act (PDF)
+                    </a>
+                    <a href="https://eci.gov.in/acts-rules-regulations" target="_blank" rel="noopener noreferrer" class="btn-profile-view" style="flex:unset; padding:5px 10px; font-size:0.75rem;">
+                        <i class="fas fa-external-link-alt"></i> ECI RPA Portal
+                    </a>
+                    <a href="https://www.indiacode.nic.in/handle/123456789/1557" target="_blank" rel="noopener noreferrer" class="btn-profile-view" style="flex:unset; padding:5px 10px; font-size:0.75rem;">
+                        <i class="fas fa-landmark"></i> India Code
+                    </a>
                 </div>
             </div>
 
@@ -953,13 +972,39 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+                <a href="<?= get_site_url('assets/docs/the-representation-of-the-people-act-1951.pdf') ?>" target="_blank" download style="background:#FFFFFF; border:1px solid var(--border-color); border-left:3px solid #DC2626; border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="width:32px; height:32px; border-radius:50%; background:#FEE2E2; color:#DC2626; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <strong style="color:var(--navy-main); font-size:0.86rem;">RPA 1951 Official PDF</strong>
+                            <span style="font-size:0.65rem; padding:1px 5px; border-radius:4px; background:#DC2626; color:#FFFFFF; font-weight:700;">Local PDF</span>
+                        </div>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Complete official Act No. 43 of 1951 (Qualifications, Sec 29A Party Reg., &amp; High Court Election Petitions).</span>
+                    </div>
+                </a>
+
+                <a href="<?= get_site_url('assets/docs/the-representation-of-the-people-act-1950.pdf') ?>" target="_blank" download style="background:#FFFFFF; border:1px solid var(--border-color); border-left:3px solid var(--saffron-main); border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="width:32px; height:32px; border-radius:50%; background:var(--saffron-light); color:var(--saffron-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <strong style="color:var(--navy-main); font-size:0.86rem;">RPA 1950 Official PDF</strong>
+                            <span style="font-size:0.65rem; padding:1px 5px; border-radius:4px; background:var(--saffron-main); color:#FFFFFF; font-weight:700;">Local PDF</span>
+                        </div>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Allocation of parliamentary/assembly seats, delimitation, voter enrollment &amp; CEO/DEO powers.</span>
+                    </div>
+                </a>
+
                 <a href="https://www.eci.gov.in/acts-rules-regulations" target="_blank" rel="noopener" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
                     <div style="width:32px; height:32px; border-radius:50%; background:var(--saffron-light); color:var(--saffron-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                         <i class="fas fa-book"></i>
                     </div>
                     <div>
-                        <strong style="color:var(--navy-main); font-size:0.86rem; display:block;">ECI Legal Manual (Acts)</strong>
-                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Full official texts of RPA 1950, RPA 1951, and all statutory election amendments.</span>
+                        <strong style="color:var(--navy-main); font-size:0.86rem; display:block;">ECI Legal Portal (Acts)</strong>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Full official texts of RPA 1950, RPA 1951, and statutory election amendments on eci.gov.in.</span>
                     </div>
                 </a>
 
@@ -994,15 +1039,71 @@ require_once __DIR__ . '/includes/header.php';
                 </a>
             </div>
 
-            <!-- Bottom Statutory Election Petition Note -->
-            <div style="margin-top:14px; padding:10px 14px; background:#FFFFFF; border-radius:var(--radius-sm); border:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                <div style="font-size:0.82rem; color:var(--navy-main); display:flex; align-items:center; gap:8px;">
-                    <i class="fas fa-landmark-flag" style="color:var(--saffron-main);"></i>
-                    <span><strong>Statutory Dispute Mechanism (Part VI, RPA 1951):</strong> Election disputes for any MP, MLA, or MLC cannot be questioned through ordinary civil suits; they can only be challenged via an <strong>Election Petition</strong> presented to the respective State High Court within <strong>45 days</strong> from the date of result declaration.</span>
+            <!-- Court Election Dispute Resolution & Supreme Court Jurisprudence Framework -->
+            <div id="court-election-disputes" style="margin-top:16px; padding:16px; background:#FFFFFF; border-radius:var(--radius-md); border:1px solid var(--border-color); border-left:4px solid var(--navy-main);">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                    <div>
+                        <h4 style="font-size:0.98rem; font-weight:800; color:var(--navy-main); margin:0; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-gavel" style="color:#DC2626;"></i> Court Jurisdiction &amp; Election Petitions (Part VI, RPA 1951)
+                        </h4>
+                        <span style="font-size:0.78rem; color:var(--text-muted); display:block; margin-top:2px;">
+                            Statutory election dispute adjudication by State High Courts (Section 80A) and Supreme Court of India Appeals (Section 116A)
+                        </span>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <a href="<?= get_site_url('assets/docs/the-representation-of-the-people-act-1951.pdf') ?>" target="_blank" download class="btn-primary-tiranga" style="font-size:0.76rem; padding:5px 12px; background:#DC2626; border-color:#DC2626; color:#FFFFFF;">
+                            <i class="fas fa-file-pdf"></i> Download Official RPA 1951 Act (PDF)
+                        </a>
+                        <a href="https://main.sci.gov.in/" target="_blank" rel="noopener" class="btn-profile-view" style="font-size:0.76rem; padding:5px 10px;">
+                            <i class="fas fa-landmark"></i> Supreme Court of India
+                        </a>
+                    </div>
                 </div>
-                <a href="https://www.eci.gov.in/acts-rules-regulations" target="_blank" rel="noopener" class="btn-primary-tiranga" style="font-size:0.75rem; padding:4px 10px; text-decoration:none;">
-                    Read RPA 1951 <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i>
-                </a>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-bottom:14px;">
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:var(--radius-sm); padding:12px;">
+                        <div style="font-weight:700; color:var(--navy-main); font-size:0.85rem; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                            <i class="fas fa-balance-scale" style="color:var(--navy-accent);"></i> High Court Exclusive Jurisdiction (Section 80 &amp; 80A)
+                        </div>
+                        <ul style="margin:0; padding-left:18px; font-size:0.78rem; color:var(--text-secondary); line-height:1.5;">
+                            <li><strong>Article 329(b) Bar:</strong> No election to Parliament or State Legislature can be questioned through ordinary civil suits or writ petitions before result declaration.</li>
+                            <li><strong>High Court Trial:</strong> Only the High Court of the respective State has exclusive jurisdiction to try Election Petitions (ordinarily by a designated single Judge).</li>
+                            <li><strong>45-Day Limitation (Section 81):</strong> Petition must be presented within strictly 45 days from the date of declaration of results.</li>
+                        </ul>
+                    </div>
+
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:var(--radius-sm); padding:12px;">
+                        <div style="font-weight:700; color:var(--navy-main); font-size:0.85rem; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                            <i class="fas fa-ban" style="color:#DC2626;"></i> Grounds for Voiding Election (Section 100) &amp; SC Appeals
+                        </div>
+                        <ul style="margin:0; padding-left:18px; font-size:0.78rem; color:var(--text-secondary); line-height:1.5;">
+                            <li><strong>Disqualification on Election Date:</strong> Candidate was disqualified under Constitution or Section 8 of RPA 1951.</li>
+                            <li><strong>Corrupt Practices (Section 123):</strong> Bribery, undue influence, religious/caste appeals, booth capturing, or exceeding expense ceilings.</li>
+                            <li><strong>Supreme Court Appeal (Section 116A):</strong> Direct statutory appeal lies to the Supreme Court of India within 30 days from the High Court judgment.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Landmark Election Case Law -->
+                <div style="background:#FFFFFF; border:1px solid #E5E7EB; border-radius:var(--radius-sm); padding:10px 12px;">
+                    <div style="font-size:0.82rem; font-weight:700; color:var(--navy-main); margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                        <i class="fas fa-landmark" style="color:var(--saffron-main);"></i> Landmark Supreme Court Jurisprudence on Election Law
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;">
+                        <div style="font-size:0.74rem; line-height:1.4; color:var(--text-secondary); background:#F9FAFB; padding:8px; border-radius:4px; border-left:2px solid #2563EB;">
+                            <strong style="color:var(--navy-main);">Indira Gandhi v. Raj Narain (1975):</strong> Upheld free and fair elections as part of the Basic Structure; reaffirmed court jurisdiction under RPA 1951.
+                        </div>
+                        <div style="font-size:0.74rem; line-height:1.4; color:var(--text-secondary); background:#F9FAFB; padding:8px; border-radius:4px; border-left:2px solid #059669;">
+                            <strong style="color:var(--navy-main);">Union of India v. ADR (2002):</strong> Voter's fundamental Right to Know under Art. 19(1)(a); established mandatory Form 26 criminal &amp; asset affidavits.
+                        </div>
+                        <div style="font-size:0.74rem; line-height:1.4; color:var(--text-secondary); background:#F9FAFB; padding:8px; border-radius:4px; border-left:2px solid #DC2626;">
+                            <strong style="color:var(--navy-main);">Lily Thomas v. UOI (2013):</strong> Struck down Section 8(4); sitting MPs/MLAs are disqualified instantly upon criminal conviction of 2+ years.
+                        </div>
+                        <div style="font-size:0.74rem; line-height:1.4; color:var(--text-secondary); background:#F9FAFB; padding:8px; border-radius:4px; border-left:2px solid #D97706;">
+                            <strong style="color:var(--navy-main);">PUCL v. UOI (2013) &amp; ADR (2024):</strong> Mandated NOTA button on EVMs; struck down Electoral Bonds Scheme for violating electoral transparency.
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

@@ -99,6 +99,7 @@ $sourcesList = [
         'local_links' => [
             ['label' => 'Political Parties Directory', 'url' => get_site_url('parties')],
             ['label' => 'Party Registration Guide (Sec 29A)', 'url' => get_site_url('parties#eci-party-registration')],
+            ['label' => 'RPA 1951 Act (PDF)', 'url' => get_site_url('assets/docs/the-representation-of-the-people-act-1951.pdf')],
             ['label' => 'Election & Voter Hub', 'url' => get_site_url('elections')],
         ],
     ],

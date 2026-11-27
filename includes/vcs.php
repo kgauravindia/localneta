@@ -19,9 +19,9 @@ function localneta_app_version(bool $reload = false): array {
 
     $defaults = [
         'name' => 'LocalNeta',
-        'version' => '1.2.8',
-        'codename' => 'Tiranga Civic & 25 Leader Types & Party Wings',
-        'released_at' => '2026-11-26',
+        'version' => '1.2.9',
+        'codename' => 'Tiranga Civic, Court Jurisprudence & Local RPA 1951 PDF',
+        'released_at' => '2026-11-27',
         'repository' => defined('LOCALNETA_GITHUB_REPO')
             ? (string)LOCALNETA_GITHUB_REPO
             : 'https://github.com/kgauravindia/localneta.git',

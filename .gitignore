@@ -30,6 +30,7 @@
 *.xls
 *.xlsx
 *.pdf
+!/assets/docs/*.pdf
 *.csv
 !/includes/mp_ls18.csv
 

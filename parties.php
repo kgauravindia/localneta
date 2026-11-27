@@ -514,6 +514,9 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <a href="<?= get_site_url('assets/docs/the-representation-of-the-people-act-1951.pdf') ?>" target="_blank" download class="btn-profile-view" style="padding:7px 14px; font-size:0.82rem; border:1px solid #FECACA; background:#FEF2F2; color:#991B1B;">
+                    <i class="fas fa-file-pdf" style="color:#DC2626;"></i> RPA 1951 Act (PDF)
+                </a>
                 <a href="https://www.eci.gov.in/political-party-registration" target="_blank" rel="noopener noreferrer" class="btn-primary-tiranga" style="padding:7px 14px; font-size:0.82rem; background:var(--saffron-main); border-color:var(--saffron-main); color:#FFFFFF;">
                     <i class="fas fa-external-link-alt"></i> Official ECI Registration Portal
                 </a>
@@ -700,7 +703,11 @@ require_once __DIR__ . '/includes/header.php';
                 <i class="fas fa-landmark" style="color:var(--navy-accent); margin-right:4px;"></i>
                 Election Commission of India, Nirvachan Sadan, Ashoka Road, New Delhi - 110001
             </div>
-            <div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <a href="<?= get_site_url('assets/docs/the-representation-of-the-people-act-1951.pdf') ?>" target="_blank" download style="color:#DC2626; font-weight:700; text-decoration:none;">
+                    <i class="fas fa-file-pdf"></i> RPA 1951 Act (PDF)
+                </a>
+                <span style="color:var(--border-color);">•</span>
                 <a href="https://www.eci.gov.in/political-party-registration" target="_blank" rel="noopener noreferrer" style="color:var(--saffron-main); font-weight:700; text-decoration:none;">
                     Official Guidelines &amp; Forms at eci.gov.in <i class="fas fa-external-link-alt" style="font-size:0.7rem;"></i>
                 </a>
