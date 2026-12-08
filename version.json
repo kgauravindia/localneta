@@ -1,16 +1,15 @@
 {
   "name": "LocalNeta",
-  "version": "1.2.9",
-  "codename": "Tiranga Civic, Court Jurisprudence & Local RPA 1951 PDF",
-  "released_at": "2026-11-27",
+  "version": "1.3.0",
+  "codename": "132nd Constitutional Amendment & Delimitation (Second) Bills 2026",
+  "released_at": "2026-12-08",
   "repository": "https://github.com/kgauravindia/localneta.git",
   "branch": "main",
   "highlights": [
-    "Locally hosted, guaranteed-accessible official publication of The Representation of the People Act, 1951 (Act No. 43 of 1951) & RPA 1950 eliminating government portal downtime",
-    "High Court Election Petitions (Section 80/80A RPA 1951) and Supreme Court Appeals (Section 116A) framework with landmark constitutional jurisprudence (Indira Gandhi, ADR, Lily Thomas, PUCL NOTA)",
-    "Comprehensive taxonomy definitions for all 25 representative types (Roles, Works & Statutory Functions) across Union, State, Panchayati Raj, Gram Kachehri, and Urban bodies",
-    "Political Party Leadership Hierarchy (National President, State President, General Secretary, District President) with Morchas & Departments (Yuva, Mahila, Kisan, Vidhi, Vyavasayik) citing live BJP & Congress rosters",
-    "ECI Political Party Registration Guidelines under Section 29A RPA 1951, PPMS tracking portal, and Symbols Order 1968 classification matrix",
-    "Statutory Election Acts & Rules guide for MP, MLA & MLC with comparative legal matrix (RPA 1950, RPA 1951, Conduct of Elections Rules 1961, Tenth Schedule)"
+    "Added The Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026 (Lok Sabha cap 550->850, Assembly cap 500->650, 50% seat hike, 2051 freeze, Women's Reservation & Article 368(2) ratification)",
+    "Added The Delimitation (Second) Bill, 2026 (New Delimitation Commission, 10 Associate Members, SC/ST & 33% Women's seat rotation, Gazette finality)",
+    "Locally hosted official statutory PDF publications for both 2026 Bills alongside RPA 1951 & RPA 1950",
+    "High Court Election Petitions (Section 80/80A RPA 1951) and Supreme Court Appeals (Section 116A) framework with landmark constitutional jurisprudence",
+    "Comprehensive taxonomy definitions for all 25 representative types and Political Party Leadership Hierarchy"
   ]
 }

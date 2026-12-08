@@ -128,6 +128,7 @@ if ($type === 'core') {
         ['path' => '/index', 'freq' => 'daily', 'prio' => '1.0'],
         ['path' => '/leaders', 'freq' => 'daily', 'prio' => '0.9'],
         ['path' => '/elections', 'freq' => 'daily', 'prio' => '0.9'],
+        ['path' => '/constitution-amendment', 'freq' => 'weekly', 'prio' => '0.8'],
         ['path' => '/parties', 'freq' => 'daily', 'prio' => '0.9'],
         ['path' => '/pincode', 'freq' => 'daily', 'prio' => '0.9'],
         ['path' => '/issues', 'freq' => 'daily', 'prio' => '0.8'],

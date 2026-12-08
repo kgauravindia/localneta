@@ -599,6 +599,364 @@ def build_rpa_1950_pdf(output_path):
     print(f"RPA 1950 PDF built successfully: {output_path} ({os.path.getsize(output_path)} bytes)")
 
 
+def build_132nd_amendment_bill_pdf(output_path):
+    doc = SimpleDocTemplate(
+        output_path,
+        pagesize=A4,
+        leftMargin=54,
+        rightMargin=54,
+        topMargin=54,
+        bottomMargin=54
+    )
+
+    styles = getSampleStyleSheet()
+
+    title_style = ParagraphStyle(
+        'DocTitle',
+        parent=styles['Heading1'],
+        fontName='Helvetica-Bold',
+        fontSize=18,
+        leading=22,
+        alignment=1,
+        textColor=colors.HexColor('#0F172A'),
+        spaceAfter=6
+    )
+
+    subtitle_style = ParagraphStyle(
+        'DocSubtitle',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=11,
+        leading=15,
+        alignment=1,
+        textColor=colors.HexColor('#DC2626'),
+        spaceAfter=4
+    )
+
+    date_style = ParagraphStyle(
+        'DocDate',
+        parent=styles['Normal'],
+        fontName='Helvetica-Oblique',
+        fontSize=9,
+        leading=12,
+        alignment=1,
+        textColor=colors.HexColor('#4B5563'),
+        spaceAfter=14
+    )
+
+    part_head_style = ParagraphStyle(
+        'PartHead',
+        parent=styles['Heading2'],
+        fontName='Helvetica-Bold',
+        fontSize=12.5,
+        leading=16,
+        textColor=colors.HexColor('#1E3A8A'),
+        spaceBefore=12,
+        spaceAfter=6,
+        keepWithNext=True
+    )
+
+    section_head_style = ParagraphStyle(
+        'SectionHead',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=10,
+        leading=13,
+        textColor=colors.HexColor('#111827'),
+        spaceBefore=7,
+        spaceAfter=3,
+        keepWithNext=True
+    )
+
+    body_style = ParagraphStyle(
+        'Body',
+        parent=styles['Normal'],
+        fontName='Helvetica',
+        fontSize=8.5,
+        leading=12.5,
+        alignment=4,
+        textColor=colors.HexColor('#374151'),
+        spaceAfter=6
+    )
+
+    callout_head = ParagraphStyle(
+        'CalloutHead',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=9,
+        leading=12,
+        textColor=colors.HexColor('#1E40AF'),
+        spaceAfter=3
+    )
+
+    callout_body = ParagraphStyle(
+        'CalloutBody',
+        parent=styles['Normal'],
+        fontName='Helvetica',
+        fontSize=8,
+        leading=11.5,
+        textColor=colors.HexColor('#1E293B')
+    )
+
+    story = []
+    story.append(Spacer(1, 10))
+    story.append(Paragraph("THE CONSTITUTION (ONE HUNDRED AND THIRTY-SECOND AMENDMENT) BILL, 2026", title_style))
+    story.append(Paragraph("STATUTORY SUMMARY &amp; LEGISLATIVE COMPENDIUM", subtitle_style))
+    story.append(Paragraph("Introduced in Lok Sabha: 30 November 2026 &bull; Passed Lok Sabha: 1 December 2026 &bull; Passed Rajya Sabha: 3 December 2026", date_style))
+    story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor('#DC2626'), spaceAfter=12))
+
+    meta_data = [
+        [Paragraph("<b>Bill Title:</b>", callout_head), Paragraph("The Constitution (132nd Amendment) Bill, 2026", callout_body),
+         Paragraph("<b>Articles Amended:</b>", callout_head), Paragraph("Articles 81, 82, 170 &amp; Delimitation Provisions", callout_body)],
+        [Paragraph("<b>Lok Sabha Passage:</b>", callout_head), Paragraph("1 December 2026 (Special Majority)", callout_body),
+         Paragraph("<b>Rajya Sabha Passage:</b>", callout_head), Paragraph("3 December 2026 (Special Majority)", callout_body)],
+        [Paragraph("<b>Ratification:</b>", callout_head), Paragraph("Article 368(2) — Ratification by at least 50% of State Legislatures", callout_body),
+         Paragraph("<b>Companion Bills:</b>", callout_head), Paragraph("The Delimitation (Second) Bill, 2026 &amp; UT Laws (Amend.) Second Bill, 2026", callout_body)],
+    ]
+    meta_t = Table(meta_data, colWidths=[1.2*inch, 2.3*inch, 1.3*inch, 2.0*inch])
+    meta_t.setStyle(TableStyle([
+        ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#F8FAFC')),
+        ('BOX', (0,0), (-1,-1), 1, colors.HexColor('#E2E8F0')),
+        ('INNERGRID', (0,0), (-1,-1), 0.5, colors.HexColor('#E2E8F0')),
+        ('TOPPADDING', (0,0), (-1,-1), 4),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 4),
+        ('LEFTPADDING', (0,0), (-1,-1), 6),
+        ('RIGHTPADDING', (0,0), (-1,-1), 6),
+    ]))
+    story.append(meta_t)
+    story.append(Spacer(1, 10))
+
+    story.append(Paragraph("1. LEGISLATIVE OBJECTIVE &amp; CONTEXT", part_head_style))
+    story.append(Paragraph(
+        "Introduced by the Minister of Law and Justice in the Lok Sabha on 30 November 2026 following earlier deliberations "
+        "around the 131st Amendment Bill, <b>The Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026</b> "
+        "restructures parliamentary and state legislative representation across India. It provides the constitutional basis "
+        "to expand Lok Sabha and State Assembly seating ceilings, extend the inter-state population freeze until 2051, "
+        "and facilitate the operational rollout of 33% women's reservation (<i>Nari Shakti Vandan Adhiniyam</i>) ahead of the 2029 General Elections.",
+        body_style
+    ))
+
+    story.append(Paragraph("2. KEY CONSTITUTIONAL AMENDMENTS", part_head_style))
+    story.append(Paragraph("Article 81 — Expansion of Lok Sabha Maximum Capacity (550 to 850)", section_head_style))
+    story.append(Paragraph(
+        "The Bill amends Article 81 of the Constitution to raise the maximum strength of the House of the People (Lok Sabha) "
+        "from <b>550 to 850 members</b> (~54.54% ceiling expansion):<br/>"
+        "&bull; <b>Representatives of States:</b> Increased from not more than 530 to <b>not more than 815</b>.<br/>"
+        "&bull; <b>Representatives of Union Territories:</b> Increased from not more than 20 to <b>not more than 35</b>.",
+        body_style
+    ))
+
+    story.append(Paragraph("Article 170 — Expansion of State Legislative Assemblies (500 to 650)", section_head_style))
+    story.append(Paragraph(
+        "The Bill amends Article 170 to increase the maximum permissible strength of any State Legislative Assembly "
+        "(Vidhan Sabha) from <b>500 to 650 members</b>.",
+        body_style
+    ))
+
+    story.append(Paragraph("Mandatory 50% Uniform Seat Expansion &amp; 2051 Inter-State Freeze", section_head_style))
+    story.append(Paragraph(
+        "&bull; <b>Flat 50% Seat Increase:</b> Under the first delimitation exercise following commencement of the Act, the "
+        "number of seats in the Lok Sabha and in every State/UT Legislative Assembly shall be increased by <b>50%</b> over existing strength.<br/>"
+        "&bull; <b>Extension of Seat-Allocation Freeze to 2051:</b> The constitutional freeze on the inter-state proportion of Lok Sabha "
+        "seats (originating from the 42nd Amendment, 1976 and 84th Amendment, 2001) is extended until the year <b>2051</b>, "
+        "protecting states that achieved population stabilization from losing relative parliamentary share.<br/>"
+        "&bull; <b>Intra-State Redrawing:</b> Constituency boundaries within each State and Union Territory will be redrawn using "
+        "the latest published census figures available at commencement.",
+        body_style
+    ))
+
+    story.append(Paragraph("3. WOMEN'S RESERVATION &amp; FEDERAL RATIFICATION", part_head_style))
+    story.append(Paragraph(
+        "&bull; <b>Facilitating 33% Women's Reservation:</b> By expanding total legislative seats by 50%, one-third reservation for "
+        "women in Lok Sabha and State Assemblies can be implemented without reducing the number of seats available to existing constituencies.<br/>"
+        "&bull; <b>Article 368(2) State Ratification:</b> Because the Bill alters representation in Parliament and legislative ceilings, "
+        "after passage by special majority in both Houses of Parliament, it requires ratification by resolutions of <b>at least half of the State Legislatures</b> before Presidential assent.",
+        body_style
+    ))
+
+    story.append(Spacer(1, 15))
+    story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor('#94A3B8'), spaceAfter=8))
+    story.append(Paragraph(
+        "<div align='center'><b>LocalNeta Civic Research &amp; Parliamentary Reference Compendium</b><br/>"
+        "Compiled from Parliamentary Records &amp; PRS Legislative Briefs (December 2026)</div>",
+        ParagraphStyle('EndBlock', parent=styles['Normal'], fontSize=8, leading=11, alignment=1, textColor=colors.HexColor('#64748B'))
+    ))
+
+    doc.build(story, canvasmaker=NumberedCanvas)
+    print(f"132nd Amendment Bill PDF built successfully: {output_path} ({os.path.getsize(output_path)} bytes)")
+
+
+def build_delimitation_second_bill_pdf(output_path):
+    doc = SimpleDocTemplate(
+        output_path,
+        pagesize=A4,
+        leftMargin=54,
+        rightMargin=54,
+        topMargin=54,
+        bottomMargin=54
+    )
+
+    styles = getSampleStyleSheet()
+
+    title_style = ParagraphStyle(
+        'DocTitle',
+        parent=styles['Heading1'],
+        fontName='Helvetica-Bold',
+        fontSize=18,
+        leading=22,
+        alignment=1,
+        textColor=colors.HexColor('#0F172A'),
+        spaceAfter=6
+    )
+
+    subtitle_style = ParagraphStyle(
+        'DocSubtitle',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=11,
+        leading=15,
+        alignment=1,
+        textColor=colors.HexColor('#046A38'),
+        spaceAfter=4
+    )
+
+    date_style = ParagraphStyle(
+        'DocDate',
+        parent=styles['Normal'],
+        fontName='Helvetica-Oblique',
+        fontSize=9,
+        leading=12,
+        alignment=1,
+        textColor=colors.HexColor('#4B5563'),
+        spaceAfter=14
+    )
+
+    part_head_style = ParagraphStyle(
+        'PartHead',
+        parent=styles['Heading2'],
+        fontName='Helvetica-Bold',
+        fontSize=12.5,
+        leading=16,
+        textColor=colors.HexColor('#1E3A8A'),
+        spaceBefore=12,
+        spaceAfter=6,
+        keepWithNext=True
+    )
+
+    section_head_style = ParagraphStyle(
+        'SectionHead',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=10,
+        leading=13,
+        textColor=colors.HexColor('#111827'),
+        spaceBefore=7,
+        spaceAfter=3,
+        keepWithNext=True
+    )
+
+    body_style = ParagraphStyle(
+        'Body',
+        parent=styles['Normal'],
+        fontName='Helvetica',
+        fontSize=8.5,
+        leading=12.5,
+        alignment=4,
+        textColor=colors.HexColor('#374151'),
+        spaceAfter=6
+    )
+
+    callout_head = ParagraphStyle(
+        'CalloutHead',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=9,
+        leading=12,
+        textColor=colors.HexColor('#1E40AF'),
+        spaceAfter=3
+    )
+
+    callout_body = ParagraphStyle(
+        'CalloutBody',
+        parent=styles['Normal'],
+        fontName='Helvetica',
+        fontSize=8,
+        leading=11.5,
+        textColor=colors.HexColor('#1E293B')
+    )
+
+    story = []
+    story.append(Spacer(1, 10))
+    story.append(Paragraph("THE DELIMITATION (SECOND) BILL, 2026", title_style))
+    story.append(Paragraph("STATUTORY FRAMEWORK FOR DELIMITATION COMMISSION &amp; CONSTITUENCY READJUSTMENT", subtitle_style))
+    story.append(Paragraph("Introduced in Lok Sabha: 30 November 2026 &bull; Passed Parliament: December 2026 &bull; Repeals Delimitation Act, 2002", date_style))
+    story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor('#046A38'), spaceAfter=12))
+
+    meta_data = [
+        [Paragraph("<b>Bill Title:</b>", callout_head), Paragraph("The Delimitation (Second) Bill, 2026", callout_body),
+         Paragraph("<b>Repeals:</b>", callout_head), Paragraph("The Delimitation Act, 2002", callout_body)],
+        [Paragraph("<b>Companion To:</b>", callout_head), Paragraph("Constitution (132nd Amendment) Bill, 2026", callout_body),
+         Paragraph("<b>Judicial Review Bar:</b>", callout_head), Paragraph("Final Gazette orders have force of law; barred from court challenge", callout_body)],
+    ]
+    meta_t = Table(meta_data, colWidths=[1.2*inch, 2.3*inch, 1.3*inch, 2.0*inch])
+    meta_t.setStyle(TableStyle([
+        ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#F8FAFC')),
+        ('BOX', (0,0), (-1,-1), 1, colors.HexColor('#E2E8F0')),
+        ('INNERGRID', (0,0), (-1,-1), 0.5, colors.HexColor('#E2E8F0')),
+        ('TOPPADDING', (0,0), (-1,-1), 4),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 4),
+        ('LEFTPADDING', (0,0), (-1,-1), 6),
+        ('RIGHTPADDING', (0,0), (-1,-1), 6),
+    ]))
+    story.append(meta_t)
+    story.append(Spacer(1, 10))
+
+    story.append(Paragraph("1. CONSTITUTION OF THE DELIMITATION COMMISSION (CLAUSE 3)", part_head_style))
+    story.append(Paragraph(
+        "The Central Government shall constitute a statutory Delimitation Commission consisting of three members:<br/>"
+        "1. <b>Chairperson:</b> A serving or retired Judge of the Supreme Court of India.<br/>"
+        "2. <b>Ex-Officio Member:</b> The Chief Election Commissioner (CEC) or an Election Commissioner nominated by the CEC.<br/>"
+        "3. <b>State Member:</b> The State Election Commissioner of the respective State (or Governor's nominee for Meghalaya &amp; Nagaland).",
+        body_style
+    ))
+
+    story.append(Paragraph("2. ASSOCIATE MEMBERS (CLAUSE 5)", part_head_style))
+    story.append(Paragraph(
+        "For each State, the Commission is assisted by <b>10 Associate Members</b>—5 Lok Sabha MPs nominated by the Speaker of "
+        "the Lok Sabha and 5 MLAs nominated by the Speaker of the Legislative Assembly (where a State has 5 or fewer MPs, all serve). "
+        "Associate members participate in deliberations in an advisory capacity and <b>do not have the right to vote or sign final decisions</b>.",
+        body_style
+    ))
+
+    story.append(Paragraph("3. PRINCIPLES &amp; MECHANICS OF READJUSTMENT", part_head_style))
+    story.append(Paragraph(
+        "&bull; <b>Census Basis:</b> Readjustment uses the latest census figures published as of the commencement of the Act.<br/>"
+        "&bull; <b>Integral Multiple Rule:</b> Total Legislative Assembly seats in a State must be an exact integral multiple of the Lok Sabha seats allocated to that State.<br/>"
+        "&bull; <b>Single-Member &amp; Compact Constituencies:</b> All constituencies shall be single-member and geographically compact areas as far as practicable.<br/>"
+        "&bull; <b>SC/ST &amp; Women's Reservation:</b> Seats reserved for Scheduled Castes and Scheduled Tribes are located where their population proportion is largest, alongside statutory designation and rotation of 33% seats reserved for women (including SC/ST women).",
+        body_style
+    ))
+
+    story.append(Paragraph("4. PUBLIC CONSULTATION &amp; GAZETTE FINALITY", part_head_style))
+    story.append(Paragraph(
+        "The Commission must publish its draft proposals (together with any dissenting notes of associate members) in the Gazette of India "
+        "and State Gazettes, hold public sittings, and consider objections before issuing final delimitation orders. "
+        "Upon publication in the Gazette of India, final orders acquire the full force of law and cannot be called in question in any court.",
+        body_style
+    ))
+
+    story.append(Spacer(1, 15))
+    story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor('#94A3B8'), spaceAfter=8))
+    story.append(Paragraph(
+        "<div align='center'><b>LocalNeta Civic Research &amp; Parliamentary Reference Compendium</b><br/>"
+        "Compiled from Parliamentary Records &amp; PRS Legislative Briefs (December 2026)</div>",
+        ParagraphStyle('EndBlock', parent=styles['Normal'], fontSize=8, leading=11, alignment=1, textColor=colors.HexColor('#64748B'))
+    ))
+
+    doc.build(story, canvasmaker=NumberedCanvas)
+    print(f"Delimitation (Second) Bill PDF built successfully: {output_path} ({os.path.getsize(output_path)} bytes)")
+
+
 if __name__ == "__main__":
     base_dir = os.path.dirname(os.path.abspath(__file__))
     assets_docs = os.path.join(base_dir, "assets", "docs")
@@ -609,3 +967,5 @@ if __name__ == "__main__":
     
     build_rpa_1951_pdf(rpa_1951)
     build_rpa_1950_pdf(rpa_1950)
+    # Note: constitution-132nd-amendment-bill-2026.pdf (Bill No. 158-C of 2026) and
+    # the-delimitation-second-bill-2026.pdf (Bill No. 159-C of 2026) are official PDFs from sansad.in

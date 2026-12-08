@@ -60,6 +60,8 @@ $sourcesList = [
         'local_links' => [
             ['label' => 'Browse Parliament MPs', 'url' => get_site_url('elections#mp-directory')],
             ['label' => 'Lok Sabha & RS on Home', 'url' => get_site_url('index?cat=mp')],
+            ['label' => '132nd Amendment Bill, 2026 (PDF)', 'url' => get_site_url('assets/docs/constitution-132nd-amendment-bill-2026.pdf')],
+            ['label' => 'Delimitation (Second) Bill, 2026 (PDF)', 'url' => get_site_url('assets/docs/the-delimitation-second-bill-2026.pdf')],
         ],
     ],
     [

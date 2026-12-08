@@ -78,6 +78,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'] ?: ($_SERVER['PHP_SELF'] ?? 'ind
                     <li><a href="<?= get_site_url('disclaimer') ?>">⚠️ Disclaimer Notice</a></li>
                     <li><a href="<?= get_site_url('terms-and-conditions') ?>">📜 Terms &amp; Conditions</a></li>
                     <li><a href="<?= get_site_url('elections#explainers') ?>"><i class="fas fa-book-open" style="color:#FF9933; width:14px;"></i> Voter Rights &amp; RTI Guide</a></li>
+                    <li><a href="<?= get_site_url('constitution-amendment') ?>"><i class="fas fa-scale-balanced" style="color:#FF9933; width:14px;"></i> Constitutional Amendments &amp; MP Seats</a></li>
                 </ul>
             </div>
 

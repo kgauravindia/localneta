@@ -998,6 +998,32 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                 </a>
 
+                <a href="<?= get_site_url('assets/docs/constitution-132nd-amendment-bill-2026.pdf') ?>" target="_blank" download style="background:#FFFFFF; border:1px solid var(--border-color); border-left:3px solid #7C3AED; border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="width:32px; height:32px; border-radius:50%; background:#EDE9FE; color:#7C3AED; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <strong style="color:var(--navy-main); font-size:0.86rem;">132nd Amendment Bill, 2026</strong>
+                            <span style="font-size:0.65rem; padding:1px 5px; border-radius:4px; background:#7C3AED; color:#FFFFFF; font-weight:700;">Local PDF</span>
+                        </div>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">Lok Sabha cap 550&rarr;850 (Art. 81), Assembly cap 500&rarr;650 (Art. 170), 50% seat hike &amp; 2051 freeze.</span>
+                    </div>
+                </a>
+
+                <a href="<?= get_site_url('assets/docs/the-delimitation-second-bill-2026.pdf') ?>" target="_blank" download style="background:#FFFFFF; border:1px solid var(--border-color); border-left:3px solid #046A38; border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="width:32px; height:32px; border-radius:50%; background:var(--green-light); color:var(--green-main); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <strong style="color:var(--navy-main); font-size:0.86rem;">Delimitation (Second) Bill, 2026</strong>
+                            <span style="font-size:0.65rem; padding:1px 5px; border-radius:4px; background:#046A38; color:#FFFFFF; font-weight:700;">Local PDF</span>
+                        </div>
+                        <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.4; display:block; margin-top:2px;">New Delimitation Commission, 33% Women's Reservation mechanics &amp; Gazette finality (repeals 2002 Act).</span>
+                    </div>
+                </a>
+
                 <a href="https://www.eci.gov.in/acts-rules-regulations" target="_blank" rel="noopener" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:12px; text-decoration:none; display:flex; align-items:flex-start; gap:10px; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
                     <div style="width:32px; height:32px; border-radius:50%; background:var(--saffron-light); color:var(--saffron-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                         <i class="fas fa-book"></i>
@@ -1101,6 +1127,76 @@ require_once __DIR__ . '/includes/header.php';
                         </div>
                         <div style="font-size:0.74rem; line-height:1.4; color:var(--text-secondary); background:#F9FAFB; padding:8px; border-radius:4px; border-left:2px solid #D97706;">
                             <strong style="color:var(--navy-main);">PUCL v. UOI (2013) &amp; ADR (2024):</strong> Mandated NOTA button on EVMs; struck down Electoral Bonds Scheme for violating electoral transparency.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2026 Constitutional & Delimitation Reform Bills -->
+            <div id="delimitation-reforms-2026" style="margin-top:16px; padding:16px; background:#FFFFFF; border-radius:var(--radius-md); border:1px solid var(--border-color); border-left:4px solid #7C3AED;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                    <div>
+                        <h4 style="font-size:0.98rem; font-weight:800; color:var(--navy-main); margin:0; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-landmark-dome" style="color:#7C3AED;"></i> 2026 Parliamentary Seat Expansion &amp; Delimitation Bills
+                        </h4>
+                        <span style="font-size:0.78rem; color:var(--text-muted); display:block; margin-top:2px;">
+                            Passed by Parliament in December 2026 to expand Lok Sabha &amp; State Assembly capacities, extend the seat-proportion freeze to 2051, and operationalize 33% Women's Reservation
+                        </span>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <a href="<?= get_site_url('constitution-amendment') ?>" class="btn-primary-tiranga" style="font-size:0.74rem; padding:5px 11px; text-decoration:none;">
+                            <i class="fas fa-scale-balanced"></i> Amendment Process &amp; MP Seat History
+                        </a>
+                        <span class="badge-tag badge-elected" style="font-size:0.74rem;"><i class="fas fa-check-double"></i> Passed LS (1 Dec) &amp; RS (3 Dec 2026)</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:12px;">
+                    <!-- Card 1: Constitution (132nd Amendment) Bill, 2026 -->
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-top:3px solid #7C3AED; border-radius:var(--radius-sm); padding:14px; display:flex; flex-direction:column;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+                            <div>
+                                <div style="font-weight:800; color:var(--navy-main); font-size:0.88rem;">The Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026</div>
+                                <span style="font-size:0.72rem; color:#6D28D9; font-weight:600;">Bill No. 158-C of 2026 (107th Amend. Act) &bull; Passed LS 1 Dec &amp; RS 3 Dec 2026</span>
+                            </div>
+                        </div>
+                        <ul style="margin:0 0 12px 0; padding-left:18px; font-size:0.78rem; color:var(--text-secondary); line-height:1.5; flex:1;">
+                            <li><strong>Article 81 (Lok Sabha Cap):</strong> Raises maximum strength from 550 to <strong>850 members</strong> (up to 815 from States &amp; up to 35 from UTs).</li>
+                            <li><strong>Article 170 (Assembly Cap):</strong> Raises maximum limit of any State Legislative Assembly from 500 to <strong>650 seats</strong>.</li>
+                            <li><strong>Articles 54, 55, 82, 330 &amp; 332:</strong> Extends inter-state freeze to <strong>2051</strong>; includes Delhi, Puducherry &amp; J&amp;K in Presidential Electoral College; updates SC/ST &amp; census base.</li>
+                            <li><strong>Article 334A (Women’s Reservation):</strong> Operationalizes 33% Women’s Reservation in Lok Sabha &amp; State/UT Assemblies after first delimitation.</li>
+                        </ul>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                            <a href="<?= get_site_url('assets/docs/constitution-132nd-amendment-bill-2026.pdf') ?>" target="_blank" download class="btn-primary-tiranga" style="font-size:0.75rem; padding:5px 11px; background:#7C3AED; border-color:#7C3AED; color:#FFFFFF;">
+                                <i class="fas fa-file-pdf"></i> Official Bill 158-C PDF
+                            </a>
+                            <a href="https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedLoksabha/1581222026100519AM.pdf?source=legislation" target="_blank" rel="noopener noreferrer" class="btn-profile-view" style="font-size:0.75rem; padding:5px 10px;">
+                                <i class="fas fa-external-link-alt"></i> Sansad Source PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: The Delimitation (Second) Bill, 2026 -->
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-top:3px solid #046A38; border-radius:var(--radius-sm); padding:14px; display:flex; flex-direction:column;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+                            <div>
+                                <div style="font-weight:800; color:var(--navy-main); font-size:0.88rem;">The Delimitation (Second) Bill, 2026</div>
+                                <span style="font-size:0.72rem; color:#046A38; font-weight:600;">Bill No. 159-C of 2026 (Delimitation Act, 2026) &bull; Passed LS 1 Dec 2026</span>
+                            </div>
+                        </div>
+                        <ul style="margin:0 0 12px 0; padding-left:18px; font-size:0.78rem; color:var(--text-secondary); line-height:1.5; flex:1;">
+                            <li><strong>Delimitation Commission (Clause 3):</strong> 3-member body chaired by a serving or retired Supreme Court Judge, CEC (or nominated EC), and State Election Commissioner.</li>
+                            <li><strong>Associate Members (Clause 5):</strong> 10 advisory non-voting members per State (5 Lok Sabha MPs + 5 MLAs nominated by respective Speakers).</li>
+                            <li><strong>Constituency &amp; Quota Rules:</strong> Uses latest published census figures; Assembly seats must be exact integral multiples of Lok Sabha seats; designates &amp; rotates SC/ST and 33% Women's seats.</li>
+                            <li><strong>Public Sittings &amp; Gazette Finality:</strong> Draft proposals published for public hearings; final Gazette of India orders acquire force of law and are barred from court challenge.</li>
+                        </ul>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                            <a href="<?= get_site_url('assets/docs/the-delimitation-second-bill-2026.pdf') ?>" target="_blank" download class="btn-primary-tiranga" style="font-size:0.75rem; padding:5px 11px; background:#046A38; border-color:#046A38; color:#FFFFFF;">
+                                <i class="fas fa-file-pdf"></i> Official Bill 159-C PDF
+                            </a>
+                            <a href="https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedLoksabha/1591222026100549AM.pdf?source=legislation" target="_blank" rel="noopener noreferrer" class="btn-profile-view" style="font-size:0.75rem; padding:5px 10px;">
+                                <i class="fas fa-external-link-alt"></i> Sansad Source PDF
+                            </a>
                         </div>
                     </div>
                 </div>
