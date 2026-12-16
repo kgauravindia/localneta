@@ -76,6 +76,9 @@ function ppms_ensure_schema(PDO $pdo): void {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     ");
 
+    if (!$pdo->query("SHOW COLUMNS FROM ppms_users LIKE 'active_session_token'")->fetch()) {
+        $pdo->exec("ALTER TABLE ppms_users ADD COLUMN active_session_token VARCHAR(64) NULL AFTER last_login");
+    }
     if (!$pdo->query("SHOW COLUMNS FROM ppms_audit_logs LIKE 'entity_type'")->fetch()) {
         $pdo->exec("ALTER TABLE ppms_audit_logs ADD COLUMN entity_type VARCHAR(30) NOT NULL DEFAULT 'party' AFTER action");
     }
@@ -128,12 +131,21 @@ function ppms_current_admin(PDO $pdo): ?array {
         return $cachedUser;
     }
 
-    $stmt = $pdo->prepare("SELECT id, username, full_name, email, role, status, last_login FROM ppms_users WHERE id = ? LIMIT 1");
+    $stmt = $pdo->prepare("SELECT id, username, full_name, email, role, status, last_login, active_session_token FROM ppms_users WHERE id = ? LIMIT 1");
     $stmt->execute([(int)$_SESSION['ppms_admin_id']]);
     $user = $stmt->fetch() ?: null;
 
     if (!$user || strtoupper((string)$user['status']) !== 'ACTIVE') {
         ppms_clear_session();
+        $cachedUser = null;
+        return null;
+    }
+
+    $dbToken = (string)($user['active_session_token'] ?? '');
+    $sessToken = (string)($_SESSION['ppms_session_token'] ?? '');
+    if ($dbToken === '' || $sessToken === '' || !hash_equals($dbToken, $sessToken)) {
+        ppms_clear_session();
+        ppms_set_flash('error', 'You were signed out because this admin account was logged in from another device or browser.');
         $cachedUser = null;
         return null;
     }
@@ -146,6 +158,7 @@ function ppms_clear_session(): void {
     unset(
         $_SESSION['ppms_auth'],
         $_SESSION['ppms_admin_id'],
+        $_SESSION['ppms_session_token'],
         $_SESSION['ppms_admin_user'],
         $_SESSION['ppms_admin_name'],
         $_SESSION['ppms_admin_role']

@@ -68,13 +68,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'role' => 'superadmin',
                     ];
 
+                    $ppmsToken = bin2hex(random_bytes(32));
                     session_regenerate_id(true);
                     $_SESSION['ppms_csrf'] = bin2hex(random_bytes(32));
                     $_SESSION['ppms_auth'] = true;
                     $_SESSION['ppms_admin_id'] = $newUserId;
+                    $_SESSION['ppms_session_token'] = $ppmsToken;
                     $_SESSION['ppms_admin_user'] = $usernameInput;
                     $_SESSION['ppms_admin_name'] = $fullNameInput;
                     $_SESSION['ppms_admin_role'] = 'superadmin';
+                    $pdo->prepare("UPDATE ppms_users SET last_login = NOW(), active_session_token = ? WHERE id = ?")->execute([$ppmsToken, $newUserId]);
 
                     ppms_log_action($pdo, $newUser, 'USER_UPDATE', null, $usernameInput, 'Initialized first PPMS superadmin account', 'user');
                     ppms_set_flash('success', 'Superadmin account created. Welcome to LocalNeta PPMS!');
@@ -110,15 +113,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($user && strtoupper((string)$user['status']) !== 'ACTIVE') {
                 $error = 'This administrator account is inactive. Contact a superadmin.';
             } elseif ($user && password_verify($password, (string)$user['password_hash'])) {
+                $ppmsToken = bin2hex(random_bytes(32));
                 session_regenerate_id(true);
                 $_SESSION['ppms_csrf'] = bin2hex(random_bytes(32));
                 $_SESSION['ppms_auth'] = true;
                 $_SESSION['ppms_admin_id'] = (int)$user['id'];
+                $_SESSION['ppms_session_token'] = $ppmsToken;
                 $_SESSION['ppms_admin_user'] = (string)$user['username'];
                 $_SESSION['ppms_admin_name'] = (string)$user['full_name'];
                 $_SESSION['ppms_admin_role'] = (string)$user['role'];
 
-                $pdo->prepare("UPDATE ppms_users SET last_login = NOW() WHERE id = ?")->execute([(int)$user['id']]);
+                $pdo->prepare("UPDATE ppms_users SET last_login = NOW(), active_session_token = ? WHERE id = ?")->execute([$ppmsToken, (int)$user['id']]);
                 ppms_log_action($pdo, $user, 'LOGIN', null, null, 'Signed into PPMS console', 'user');
 
                 header('Location: ' . get_site_url('ppms'), true, 302);

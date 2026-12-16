@@ -18,6 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    if (!empty($_SESSION['ppms_session_token'])) {
+        $pdo->prepare("UPDATE ppms_users SET active_session_token = NULL WHERE id = ? AND active_session_token = ?")
+            ->execute([(int)$user['id'], (string)$_SESSION['ppms_session_token']]);
+    }
     ppms_log_action($pdo, $user, 'LOGOUT', null, null, 'Signed out of PPMS', 'user');
     ppms_clear_session();
     if (ini_get('session.use_cookies')) {

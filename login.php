@@ -9,7 +9,7 @@ $pdo = get_db_connection();
 
 $redirectTarget = is_safe_local_redirect($_GET['redirect'] ?? ($_POST['redirect'] ?? ''));
 
-if (is_user_logged_in()) {
+if (get_current_user_account($pdo) !== null) {
     header('Location: ' . ($redirectTarget !== '' ? $redirectTarget : get_site_url('dashboard')));
     exit;
 }
@@ -17,7 +17,10 @@ if (is_user_logged_in()) {
 $errorMsg = '';
 $infoMsg = '';
 $otpNeedsName = false;
-if (isset($_GET['logged_out'])) {
+if (!empty($_SESSION['user_kicked_reason']) && $_SESSION['user_kicked_reason'] === 'signed_in_elsewhere') {
+    unset($_SESSION['user_kicked_reason']);
+    $errorMsg = 'You were signed out because this account was logged in from another device or browser.';
+} elseif (isset($_GET['logged_out'])) {
     $infoMsg = 'You have been signed out safely.';
 } elseif (isset($_GET['reset'])) {
     $infoMsg = 'Your password has been updated. You can now sign in with your new password.';

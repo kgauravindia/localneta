@@ -136,6 +136,21 @@ function get_current_user_id(): int {
     return (int)($_SESSION['user_id'] ?? 0);
 }
 
+function ensure_users_session_token_column(PDO $pdo): void {
+    static $checked = false;
+    if ($checked) {
+        return;
+    }
+    $checked = true;
+    try {
+        if (!$pdo->query("SHOW COLUMNS FROM users LIKE 'active_session_token'")->fetch()) {
+            $pdo->exec("ALTER TABLE users ADD COLUMN active_session_token VARCHAR(64) NULL AFTER last_login");
+        }
+    } catch (Throwable $e) {
+        // Non-fatal if column already exists or schema is locked
+    }
+}
+
 function get_current_user_account(PDO $pdo, bool $refresh = false): ?array {
     static $cachedUser = null;
     if (!is_user_logged_in()) {
@@ -143,6 +158,7 @@ function get_current_user_account(PDO $pdo, bool $refresh = false): ?array {
         return null;
     }
 
+    ensure_users_session_token_column($pdo);
     $uid = get_current_user_id();
     if ($refresh || $cachedUser === null || (int)($cachedUser['id'] ?? 0) !== $uid) {
         $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ? AND status = 'active' LIMIT 1");
@@ -150,6 +166,14 @@ function get_current_user_account(PDO $pdo, bool $refresh = false): ?array {
         $row = $stmt->fetch();
         if (!$row) {
             logout_user_account();
+            $cachedUser = null;
+            return null;
+        }
+        $dbToken = (string)($row['active_session_token'] ?? '');
+        $sessToken = (string)($_SESSION['user_session_token'] ?? '');
+        if ($dbToken === '' || $sessToken === '' || !hash_equals($dbToken, $sessToken)) {
+            logout_user_account();
+            $_SESSION['user_kicked_reason'] = 'signed_in_elsewhere';
             $cachedUser = null;
             return null;
         }
@@ -175,26 +199,45 @@ function require_user_login(PDO $pdo, ?string $redirectUrl = null): array {
 
 function set_user_session(PDO $pdo, array $user): void {
     ensure_user_session();
+    ensure_users_session_token_column($pdo);
     if (session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
         session_regenerate_id(true);
     }
 
+    $sessionToken = bin2hex(random_bytes(32));
     $_SESSION['user_id'] = (int)$user['id'];
+    $_SESSION['user_session_token'] = $sessionToken;
     $_SESSION['user_account_type'] = (string)($user['account_type'] ?? 'user');
     $_SESSION['user_name'] = (string)($user['name'] ?? '');
     $_SESSION['user_handle'] = (string)($user['username_handle'] ?? '');
     $_SESSION['user_role'] = (string)($user['role'] ?? 'citizen');
 
-    unset($_SESSION['pending_user_id'], $_SESSION['pending_mobile'], $_SESSION['pending_purpose'], $_SESSION['local_dev_otp']);
+    unset(
+        $_SESSION['pending_user_id'],
+        $_SESSION['pending_mobile'],
+        $_SESSION['pending_purpose'],
+        $_SESSION['local_dev_otp'],
+        $_SESSION['user_kicked_reason']
+    );
 
-    $upd = $pdo->prepare("UPDATE users SET last_login = NOW() WHERE id = ?");
-    $upd->execute([(int)$user['id']]);
+    $upd = $pdo->prepare("UPDATE users SET last_login = NOW(), active_session_token = ? WHERE id = ?");
+    $upd->execute([$sessionToken, (int)$user['id']]);
 }
 
-function logout_user_account(): void {
+function logout_user_account(?PDO $pdo = null): void {
     ensure_user_session();
+    if ($pdo !== null && !empty($_SESSION['user_id']) && !empty($_SESSION['user_session_token'])) {
+        try {
+            ensure_users_session_token_column($pdo);
+            $pdo->prepare("UPDATE users SET active_session_token = NULL WHERE id = ? AND active_session_token = ?")
+                ->execute([(int)$_SESSION['user_id'], (string)$_SESSION['user_session_token']]);
+        } catch (Throwable $e) {
+            // Non-fatal
+        }
+    }
     unset(
         $_SESSION['user_id'],
+        $_SESSION['user_session_token'],
         $_SESSION['user_account_type'],
         $_SESSION['user_name'],
         $_SESSION['user_handle'],
