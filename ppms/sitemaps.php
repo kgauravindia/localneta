@@ -16,6 +16,7 @@ $host = trim((string)($_SERVER['HTTP_HOST'] ?? 'localneta.com'));
 $siteOrigin = $scheme . '://' . $host . get_site_url('');
 
 $pinChunks = max(1, (int)ceil($sitemapStats['pincodes'] / 25000));
+$villageChunks = max(1, (int)ceil($sitemapStats['villages'] / 25000));
 $feeds = [
     [
         'key' => 'index',
@@ -93,6 +94,17 @@ $feeds = [
         'desc' => 'Covers ' . number_format($sitemapStats['pincodes']) . ' distinct 6-digit Indian PIN codes mapped across ' . number_format($sitemapStats['villages']) . ' villages.',
         'badge' => 'bg-success',
         'icon' => 'fa-map-pin',
+    ],
+    [
+        'key' => 'villages',
+        'title' => 'All-India Villages (Hierarchical URLs)',
+        'path' => $villageChunks === 1 ? 'sitemap-villages.xml' : 'sitemap-villages-1.xml',
+        'url' => $siteOrigin . '/' . ($villageChunks === 1 ? 'sitemap-villages.xml' : 'sitemap-villages-1.xml'),
+        'count' => $sitemapStats['villages'],
+        'count_label' => number_format($villageChunks) . ' Chunked Feeds',
+        'desc' => 'Covers ' . number_format($sitemapStats['villages']) . ' village URLs (/<state>/<district>/<block>/<village-slug>) across ' . number_format($villageChunks) . ' XML feeds (25,000 URLs/feed).',
+        'badge' => 'bg-success',
+        'icon' => 'fa-tree-city',
     ],
     [
         'key' => 'users',
