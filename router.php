@@ -34,7 +34,7 @@ if (preg_match('#^/sitemap(?:\.xml)?/?$#i', $uriPath)) {
     return true;
 }
 
-if (preg_match('#^/sitemap-(core|mps|mlcs|parties|pincodes|districts|users)(?:-([0-9]+))?\.xml$#i', $uriPath, $sm)) {
+if (preg_match('#^/sitemap-(core|mps|mlcs|parties|pincodes|villages|districts|users)(?:-([0-9]+))?\.xml$#i', $uriPath, $sm)) {
     $_GET['type'] = strtolower($sm[1]);
     $_GET['page'] = $sm[2] ?? '';
     $_REQUEST['type'] = $_GET['type'];
@@ -99,6 +99,21 @@ if (preg_match('#^/pincode/([^/]+)/?$#', $uriPath, $m)) {
     $_SERVER['SCRIPT_NAME'] = '/pincode.php';
     $_SERVER['PHP_SELF'] = '/pincode.php';
     require $docRoot . '/pincode.php';
+    return true;
+}
+
+if (preg_match('#^/(?!(?:assets|ppms|api|includes|data|logs|tmp|cache|backups|dumps|political-party|mp|mlc|user|pincode)/)([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/?$#i', $uriPath, $vm)) {
+    $_GET['state_slug'] = strtolower($vm[1]);
+    $_GET['district_slug'] = strtolower($vm[2]);
+    $_GET['block_slug'] = strtolower($vm[3]);
+    $_GET['village_slug'] = strtolower($vm[4]);
+    $_REQUEST['state_slug'] = $_GET['state_slug'];
+    $_REQUEST['district_slug'] = $_GET['district_slug'];
+    $_REQUEST['block_slug'] = $_GET['block_slug'];
+    $_REQUEST['village_slug'] = $_GET['village_slug'];
+    $_SERVER['SCRIPT_NAME'] = '/village.php';
+    $_SERVER['PHP_SELF'] = '/village.php';
+    require $docRoot . '/village.php';
     return true;
 }
 

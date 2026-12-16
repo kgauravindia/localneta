@@ -19,9 +19,9 @@ function localneta_app_version(bool $reload = false): array {
 
     $defaults = [
         'name' => 'LocalNeta',
-        'version' => '1.3.0',
-        'codename' => '132nd Constitutional Amendment & Delimitation (Second) Bills 2026',
-        'released_at' => '2026-12-08',
+        'version' => '1.3.1',
+        'codename' => 'Pan-India Village Directory, Hierarchical SEO URLs & Village Sitemaps',
+        'released_at' => '2026-12-16',
         'repository' => defined('LOCALNETA_GITHUB_REPO')
             ? (string)LOCALNETA_GITHUB_REPO
             : 'https://github.com/kgauravindia/localneta.git',

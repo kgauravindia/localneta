@@ -584,3 +584,178 @@ function search_matching_pincode_groups(PDO $pdo, array $filters, int $limit = 3
     return $groups;
 }
 
+function village_slugify(string $text): string {
+    $s = strtolower(trim($text));
+    $s = str_replace('&', ' and ', $s);
+    $s = preg_replace('/[^a-z0-9]+/', '-', $s) ?? '';
+    $s = trim($s, '-');
+    return $s !== '' ? $s : 'village';
+}
+
+function get_block_villages_with_slugs(PDO $pdo, string $blockCode): array {
+    static $cache = [];
+    $cacheKey = spl_object_id($pdo) . ':' . $blockCode;
+    if (isset($cache[$cacheKey])) {
+        return $cache[$cacheKey];
+    }
+
+    if (!has_village_pincode_table($pdo) || !ctype_digit($blockCode)) {
+        return [];
+    }
+
+    $hasPv = (bool)$pdo->query("SHOW TABLES LIKE 'panchayat_village'")->fetch();
+    $pvSel = $hasPv
+        ? ", MIN(pv.panchayat_code) AS panchayat_code, MIN(pv.panchayat_name) AS panchayat_name, GROUP_CONCAT(DISTINCT pv.panchayat_name ORDER BY pv.panchayat_name SEPARATOR ', ') AS panchayat_names"
+        : ", '' AS panchayat_code, '' AS panchayat_name, '' AS panchayat_names";
+    $pvJoin = $hasPv ? "LEFT JOIN panchayat_village pv ON pv.village_code = v.village_code" : "";
+
+    $stmt = $pdo->prepare("
+        SELECT v.id, v.state_code, v.district_code, v.district, v.block_code, v.block,
+               v.village_code, v.village, v.pincode
+               {$pvSel}
+        FROM village v
+        {$pvJoin}
+        WHERE v.block_code = ?
+        GROUP BY v.id
+        ORDER BY v.village ASC, v.village_code ASC, v.id ASC
+    ");
+    $stmt->execute([(int)$blockCode]);
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $sdbMaps = get_op_sdb_lookup_maps($pdo);
+    $byBase = [];
+    foreach ($rows as $r) {
+        $base = village_slugify((string)($r['village'] ?? ''));
+        $byBase[$base][] = $r;
+    }
+
+    $enriched = [];
+    foreach ($byBase as $baseSlug => $group) {
+        $count = count($group);
+        $pSlugCounts = [];
+        if ($count > 1) {
+            foreach ($group as $item) {
+                $pn = trim((string)($item['panchayat_name'] ?? ''));
+                if ($pn !== '') {
+                    $ps = village_slugify($pn);
+                    $pSlugCounts[$ps] = ($pSlugCounts[$ps] ?? 0) + 1;
+                }
+            }
+        }
+
+        $idx = 1;
+        foreach ($group as $item) {
+            $meta = resolve_village_op_sdb_meta($item, $sdbMaps);
+            $stateSlug = village_slugify($meta['state_name']);
+            $distSlug = village_slugify($meta['district_name']);
+            $blkSlug = village_slugify($meta['block_name']);
+
+            $pn = trim((string)($item['panchayat_name'] ?? ''));
+            $pns = trim((string)($item['panchayat_names'] ?? $pn));
+            $numericSlug = $count > 1 ? ($baseSlug . '-' . $idx) : $baseSlug;
+
+            if ($count === 1) {
+                $finalSlug = $baseSlug;
+            } else {
+                $ps = $pn !== '' ? village_slugify($pn) : '';
+                if ($ps !== '' && ($pSlugCounts[$ps] ?? 0) === 1 && $ps !== $baseSlug) {
+                    $finalSlug = $baseSlug . '-' . $ps;
+                } else {
+                    $finalSlug = $numericSlug;
+                }
+            }
+
+            $pinNum = (int)($item['pincode'] ?? 0);
+            $enriched[] = [
+                'id' => (int)$item['id'],
+                'village_code' => (int)$item['village_code'],
+                'village' => trim((string)$item['village']),
+                'pincode' => $pinNum > 0 ? str_pad((string)$pinNum, 6, '0', STR_PAD_LEFT) : '',
+                'panchayat_code' => trim((string)($item['panchayat_code'] ?? '')),
+                'panchayat_name' => $pn !== '' ? format_civic_title($pn) : '',
+                'panchayat_names' => $pns !== '' ? format_civic_title($pns) : '',
+                'state_code' => $meta['state_code'],
+                'state_name' => $meta['state_name'],
+                'district_code' => $meta['district_code'],
+                'district_name' => $meta['district_name'],
+                'block_code' => $meta['block_code'],
+                'block_name' => $meta['block_name'],
+                'c_2001' => $meta['c_2001'],
+                'c_2011' => $meta['c_2011'],
+                'state_slug' => $stateSlug,
+                'district_slug' => $distSlug,
+                'block_slug' => $blkSlug,
+                'base_slug' => $baseSlug,
+                'numeric_slug' => $numericSlug,
+                'slug' => $finalSlug,
+                'url' => get_site_url($stateSlug . '/' . $distSlug . '/' . $blkSlug . '/' . $finalSlug),
+            ];
+            $idx++;
+        }
+    }
+
+    $cache[$cacheKey] = $enriched;
+    return $enriched;
+}
+
+function get_village_seo_url(PDO $pdo, array $villageRow): string {
+    $bc = (string)($villageRow['block_code'] ?? '');
+    $vc = (int)($villageRow['village_code'] ?? 0);
+    $vid = (int)($villageRow['id'] ?? 0);
+    if ($bc !== '' && ctype_digit($bc)) {
+        $list = get_block_villages_with_slugs($pdo, $bc);
+        foreach ($list as $item) {
+            if (($vid > 0 && $item['id'] === $vid) || ($vc > 0 && $item['village_code'] === $vc)) {
+                return $item['url'];
+            }
+        }
+    }
+    $sdbMaps = get_op_sdb_lookup_maps($pdo);
+    $meta = resolve_village_op_sdb_meta($villageRow, $sdbMaps);
+    return get_site_url(
+        village_slugify($meta['state_name']) . '/'
+        . village_slugify($meta['district_name']) . '/'
+        . village_slugify($meta['block_name']) . '/'
+        . village_slugify((string)($villageRow['village'] ?? 'village'))
+    );
+}
+
+function resolve_village_by_path_slugs(PDO $pdo, string $stateSlug, string $districtSlug, string $blockSlug, string $villageSlug): array {
+    $sdbMaps = get_op_sdb_lookup_maps($pdo);
+    $matchedBlock = null;
+    foreach ($sdbMaps['blocks'] as $blk) {
+        if (
+            village_slugify($blk['state']) === $stateSlug
+            && village_slugify($blk['district']) === $districtSlug
+            && village_slugify($blk['block']) === $blockSlug
+        ) {
+            $matchedBlock = $blk;
+            break;
+        }
+    }
+
+    if ($matchedBlock === null) {
+        return ['found' => false, 'ambiguous' => false, 'block' => null, 'village' => null, 'matches' => []];
+    }
+
+    $list = get_block_villages_with_slugs($pdo, (string)$matchedBlock['block_code']);
+    $baseMatches = [];
+    foreach ($list as $item) {
+        if ($item['slug'] === $villageSlug || $item['numeric_slug'] === $villageSlug) {
+            return ['found' => true, 'ambiguous' => false, 'block' => $matchedBlock, 'village' => $item, 'matches' => [$item]];
+        }
+        if ($item['base_slug'] === $villageSlug) {
+            $baseMatches[] = $item;
+        }
+    }
+
+    if (count($baseMatches) === 1) {
+        return ['found' => true, 'ambiguous' => false, 'block' => $matchedBlock, 'village' => $baseMatches[0], 'matches' => $baseMatches];
+    }
+    if (count($baseMatches) > 1) {
+        return ['found' => false, 'ambiguous' => true, 'block' => $matchedBlock, 'village' => null, 'matches' => $baseMatches];
+    }
+
+    return ['found' => false, 'ambiguous' => false, 'block' => $matchedBlock, 'village' => null, 'matches' => []];
+}
+

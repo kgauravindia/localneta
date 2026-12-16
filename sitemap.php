@@ -3,6 +3,7 @@
 define('APP_INIT', true);
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/pincode_helper.php';
 
 $pdo = get_db_connection();
 
@@ -20,7 +21,7 @@ $type = strtolower(trim((string)($_GET['type'] ?? 'index')));
 $pageParam = trim((string)($_GET['page'] ?? ''));
 $page = $pageParam !== '' ? max(1, (int)$pageParam) : 1;
 
-$allowedTypes = ['index', 'core', 'mps', 'mlcs', 'parties', 'districts', 'pincodes', 'users'];
+$allowedTypes = ['index', 'core', 'mps', 'mlcs', 'parties', 'districts', 'pincodes', 'villages', 'users'];
 if (!in_array($type, $allowedTypes, true)) {
     http_response_code(404);
     header('Content-Type: text/plain; charset=UTF-8');
@@ -46,6 +47,9 @@ $pinChunkSize = 25000;
 if ($type === 'index') {
     $totalPins = (int)$pdo->query("SELECT COUNT(*) FROM (SELECT DISTINCT pincode FROM village WHERE pincode BETWEEN 100000 AND 999999) p")->fetchColumn();
     $pinChunks = max(1, (int)ceil($totalPins / $pinChunkSize));
+    $villageChunkSize = 25000;
+    $totalVillages = has_village_pincode_table($pdo) ? (int)$pdo->query("SELECT COUNT(*) FROM village")->fetchColumn() : 0;
+    $villageChunks = max(1, (int)ceil($totalVillages / $villageChunkSize));
 
     $mlcMaxMod = $fmtDate((string)($pdo->query("SELECT MAX(updated_at) FROM mlc WHERE UPPER(TRIM(status)) = 'ACTIVE'")->fetchColumn() ?: '')) ?? $today;
     $partyMaxMod = $fmtDate((string)($pdo->query("SELECT MAX(updated_at) FROM political_party")->fetchColumn() ?: '')) ?? $today;
@@ -66,6 +70,15 @@ if ($type === 'index') {
     } else {
         for ($i = 1; $i <= $pinChunks; $i++) {
             $children[] = ['loc' => $baseRoot . '/sitemap-pincodes-' . $i . '.xml', 'lastmod' => $today];
+        }
+    }
+    if ($totalVillages > 0) {
+        if ($villageChunks === 1) {
+            $children[] = ['loc' => $baseRoot . '/sitemap-villages.xml', 'lastmod' => $today];
+        } else {
+            for ($i = 1; $i <= $villageChunks; $i++) {
+                $children[] = ['loc' => $baseRoot . '/sitemap-villages-' . $i . '.xml', 'lastmod' => $today];
+            }
         }
     }
     $children[] = ['loc' => $baseRoot . '/sitemap-users.xml', 'lastmod' => $today];
@@ -120,6 +133,84 @@ if ($type === 'pincodes') {
     exit;
 }
 
+if ($type === 'villages') {
+    $villageChunkSize = 25000;
+    $totalVillages = has_village_pincode_table($pdo) ? (int)$pdo->query("SELECT COUNT(*) FROM village")->fetchColumn() : 0;
+    $totalPages = max(1, (int)ceil($totalVillages / $villageChunkSize));
+    if ($totalVillages === 0 || $page > $totalPages) {
+        if ($page > $totalPages) {
+            http_response_code(404);
+        }
+        echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>';
+        exit;
+    }
+
+    $offset = ($page - 1) * $villageChunkSize;
+    $sdbMaps = get_op_sdb_lookup_maps($pdo);
+
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+    $stmt = $pdo->query("
+        SELECT v.id, v.state_code, v.district_code, v.district, v.block_code, v.block, v.village_code, v.village
+        FROM village v
+        ORDER BY v.block_code ASC, v.id ASC
+        LIMIT " . (int)$villageChunkSize . " OFFSET " . (int)$offset
+    );
+    $chunkRows = $stmt ? $stmt->fetchAll(PDO::FETCH_ASSOC) : [];
+
+    if (!empty($chunkRows)) {
+        // Identify any blocks in this chunk that have duplicate village names so we disambiguate them identically to village.php
+        $blockCodesInChunk = [];
+        foreach ($chunkRows as $cr) {
+            $bc = (string)($cr['block_code'] ?? '');
+            if ($bc !== '' && ctype_digit($bc)) {
+                $blockCodesInChunk[$bc] = true;
+            }
+        }
+        $dupBlockIds = [];
+        if (!empty($blockCodesInChunk)) {
+            $bcList = implode(',', array_map('intval', array_keys($blockCodesInChunk)));
+            $dupStmt = $pdo->query("
+                SELECT DISTINCT block_code
+                FROM village
+                WHERE block_code IN ({$bcList})
+                GROUP BY block_code, village
+                HAVING COUNT(*) > 1
+            ");
+            if ($dupStmt) {
+                while ($dbc = $dupStmt->fetchColumn()) {
+                    $dupBlockIds[(string)$dbc] = true;
+                }
+            }
+        }
+
+        $dupSlugLookup = [];
+        foreach (array_keys($dupBlockIds) as $dbc) {
+            foreach (get_block_villages_with_slugs($pdo, $dbc) as $item) {
+                $dupSlugLookup[(int)$item['id']] = $item['state_slug'] . '/' . $item['district_slug'] . '/' . $item['block_slug'] . '/' . $item['slug'];
+            }
+        }
+
+        foreach ($chunkRows as $r) {
+            $vid = (int)$r['id'];
+            if (isset($dupSlugLookup[$vid])) {
+                $relPath = $dupSlugLookup[$vid];
+            } else {
+                $meta = resolve_village_op_sdb_meta($r, $sdbMaps);
+                $relPath = village_slugify($meta['state_name']) . '/'
+                    . village_slugify($meta['district_name']) . '/'
+                    . village_slugify($meta['block_name']) . '/'
+                    . village_slugify((string)$r['village']);
+            }
+            $emitUrl($baseRoot . '/' . $relPath, null, 'monthly', '0.6');
+        }
+    }
+
+    echo '</urlset>' . "\n";
+    exit;
+}
+
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
@@ -131,6 +222,7 @@ if ($type === 'core') {
         ['path' => '/constitution-amendment', 'freq' => 'weekly', 'prio' => '0.8'],
         ['path' => '/parties', 'freq' => 'daily', 'prio' => '0.9'],
         ['path' => '/pincode', 'freq' => 'daily', 'prio' => '0.9'],
+        ['path' => '/village', 'freq' => 'daily', 'prio' => '0.9'],
         ['path' => '/issues', 'freq' => 'daily', 'prio' => '0.8'],
         ['path' => '/source', 'freq' => 'weekly', 'prio' => '0.6'],
         ['path' => '/privacy-policy', 'freq' => 'monthly', 'prio' => '0.4'],

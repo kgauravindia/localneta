@@ -60,6 +60,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'] ?: ($_SERVER['PHP_SELF'] ?? 'ind
                     <li><a href="<?= get_site_url('index?cat=mlc') ?>"><i class="fas fa-scroll" style="color:#FF9933; width:14px;"></i> State Legislative Councils (MLCs)</a></li>
                     <li><a href="<?= get_site_url('elections#mlc-directory') ?>"><i class="fas fa-building-columns" style="color:#FF9933; width:14px;"></i> MLC Directory (Bihar, UP &amp; AP)</a></li>
                     <li><a href="<?= get_site_url('pincode') ?>"><i class="fas fa-map-pin" style="color:#FF9933; width:14px;"></i> PIN Code &amp; Village Finder</a></li>
+                    <li><a href="<?= get_site_url('village') ?>"><i class="fas fa-tree-city" style="color:#FF9933; width:14px;"></i> India Village Directory (LGD)</a></li>
                     <li><a href="<?= get_site_url('parties') ?>"><i class="fas fa-flag" style="color:#FF9933; width:14px;"></i> Political Parties Directory (ECI)</a></li>
                     <li><a href="<?= get_site_url('leaders?cat=political-party-office') ?>"><i class="fas fa-building" style="color:#FF9933; width:14px;"></i> National &amp; State Party Offices</a></li>
                 </ul>

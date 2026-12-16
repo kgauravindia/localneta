@@ -21,7 +21,7 @@
     # Dynamic SEO XML Sitemaps (Sitemap Index + Child Sitemaps)
     RewriteRule ^sitemap\.xml$ sitemap.php?type=index [L,QSA]
     RewriteRule ^sitemap/?$ sitemap.php?type=index [L,QSA]
-    RewriteRule ^sitemap-(core|mps|mlcs|parties|pincodes|districts|users)(?:-([0-9]+))?\.xml$ sitemap.php?type=$1&page=$2 [L,QSA]
+    RewriteRule ^sitemap-(core|mps|mlcs|parties|pincodes|villages|districts|users)(?:-([0-9]+))?\.xml$ sitemap.php?type=$1&page=$2 [L,QSA]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
@@ -52,6 +52,11 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^pincode/([^/]+)/?$ pincode.php?pincode=$1 [L,QSA]
+
+    # Hierarchical Village SEO profile: /<state>/<district>/<block>/<village-slug>
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(?!(?:assets|ppms|api|includes|data|logs|tmp|cache|backups|dumps|political-party|mp|mlc|user|pincode)/)([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/?$ village.php?state_slug=$1&district_slug=$2&block_slug=$3&village_slug=$4 [L,QSA]
 
     # Extensionless API endpoints (supports /api/<endpoint> and /api/<endpoint>/)
     RewriteCond %{REQUEST_FILENAME} !-f
